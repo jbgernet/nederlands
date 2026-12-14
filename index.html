@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Néerlandais · révision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1626);--ink:light-dark(#13213b,#e8eef8);--mute:light-dark(#5a6680,#9aa8c2);--blue:light-dark(#1f3f8f,#8fb0ff);--band:light-dark(#1f3f8f,#15284f);--org:light-dark(#d9540a,#ff8a3d);--soft:light-dark(#eef2fa,#16233d);--line:light-dark(#d7deec,#263656);--bad:light-dark(#c8321f,#ff7a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,4vw,34px);margin-bottom:16px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}section{padding:40px 0 8px}.small{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px}.tk{background:var(--blue);color:var(--bg)}.tl{background:var(--org);color:#fff}
+.say{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<meta name="theme-color" content="#1f3f8f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Néerlandais">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:24px 0 96px}
+header h1{font-size:clamp(38px,7vw,52px)}
+header p{margin:8px 0 0;opacity:.88;max-width:60ch}
+.chip{display:inline-block;margin-top:12px;font-size:13px;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.15)}
+</style>
+<style>
+.lessons{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.lessons button{background:rgba(255,255,255,.12);color:#fff;border:0}
+.lessons button[aria-pressed=true]{background:#fff;color:#1f3f8f;font-weight:700}
+</style>
+<header><div class="wrap">
+<nav class="lessons" aria-label="Leçons"><button data-l="L1">1 · Kort of lang</button><button data-l="L2">2 · Pronoms et verbes</button><button data-l="L3">3 · Mijn, jouw, zijn…</button><button data-l="L4">4 · Het weer</button></nav>
+<h1 id="h1">Kort of lang ?</h1>
+<p id="hp"></p>
+<span class="chip" id="vstat">Recherche d'une voix néerlandaise…</span>
+</div></header>
+<div id="L1">
+
+<style>
+#tr{margin-top:-74px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 12px 34px rgba(10,30,80,.14)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:14px;flex-wrap:wrap}
+.seg button{border:0;background:none}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--blue);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+label.tg{display:inline-flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}
+label.tg input{width:20px;height:20px;accent-color:var(--org)}
+.prog{height:6px;background:var(--soft);border-radius:9px;margin:16px 0 6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--org);width:0;transition:width .3s}
+.word{font-family:Fraunces,Georgia,serif;font-size:clamp(56px,13vw,96px);line-height:1.1;text-align:center;margin:22px 0 6px}
+.word .v{color:var(--org);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.word .dot{color:var(--mute);padding:0 .06em}
+.fr{text-align:center;color:var(--mute);margin:0 0 12px;min-height:1.5em}
+.listen{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.q{text-align:center;margin:14px 0 0;font-size:15px;color:var(--mute)}
+.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px 0 4px}
+.big button{font-size:22px;font-weight:700;min-height:72px;border-width:2px}
+.big .k{border-color:var(--blue);color:var(--blue)}.big .l{border-color:var(--org);color:var(--org)}
+.big button.sel{background:var(--soft)}.big button:disabled{opacity:.4;cursor:default}.big button.sel:disabled{opacity:1}
+#fb{margin-top:14px;border-radius:14px;padding:16px;background:var(--soft)}
+#fb b.ok{color:var(--blue)}#fb b.ko{color:var(--bad)}
+.next{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:700}
+</style>
+<div class="wrap" id="tr"><div class="card">
+<div class="bar">
+<div class="seg" role="group" aria-label="Liste de mots">
+<button data-set="cours" aria-pressed="true">Mots du cours</button><button data-set="extra" aria-pressed="false">Entraînement</button><button data-set="tout" aria-pressed="false">Tout</button>
+</div>
+<label class="tg"><input type="checkbox" id="hide"> Cacher le mot (écoute seule)</label>
+</div>
+<div class="prog"><i id="pg"></i></div>
+<div class="small" id="cnt"></div>
+<div id="play"><p class="q">Chargement…</p></div>
+</div></div>
+
+<style>
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.rule{border-radius:16px;padding:18px;background:var(--soft)}
+.rule h3{margin:8px 0 4px;font-size:19px}.rule p{margin:0 0 8px}
+.rule .ex{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.rule .ex button{font-family:Fraunces,Georgia,serif;font-size:21px;background:var(--bg)}
+</style>
+<section><div class="wrap">
+<h2>La règle : regarde comment finit la syllabe</h2>
+<div class="rules">
+<div class="rule"><span class="tag tk">kort</span><h3>Syllabe fermée</h3><p>Elle se termine par une consonne : la voyelle simple est courte.</p>
+<div class="ex"><button class="say" data-say="kasten">kas·ten</button><button class="say" data-say="blad">blad</button><button class="say" data-say="kennen">ken·nen</button></div>
+<p class="small">Deux consonnes entre deux voyelles se partagent : kas|ten.</p></div>
+<div class="rule"><span class="tag tl">lang</span><h3>Syllabe ouverte</h3><p>Elle se termine par la voyelle : la voyelle simple est longue.</p>
+<div class="ex"><button class="say" data-say="nemen">ne·men</button><button class="say" data-say="vader">va·der</button><button class="say" data-say="boven">bo·ven</button></div>
+<p class="small">Une seule consonne part avec la syllabe suivante : ne|men.</p></div>
+<div class="rule"><span class="tag tl">lang</span><h3>Voyelle écrite double</h3><p>aa, ee, oo, uu : toujours longue, même en syllabe fermée.</p>
+<div class="ex"><button class="say" data-say="normaal">nor·maal</button><button class="say" data-say="straat">straat</button><button class="say" data-say="boom">boom</button></div>
+<p class="small">D'où l'orthographe : straat → straten, kat → katten.</p></div>
+</div>
+</div></section>
+
+<style>
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.pair{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.pair .w{font-family:Fraunces,Georgia,serif;font-size:24px;margin-top:6px;width:100%;justify-content:flex-start}
+.pair p{margin:4px 0 0}
+</style>
+<section><div class="wrap">
+<h2>Les sons, paire par paire</h2>
+<p style="margin-top:-6px;max-width:65ch">Écoute la version courte puis la longue. Équivalences françaises approximatives.</p>
+<div class="pairs" id="pairs"></div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse}
+th{text-align:start;font-size:13px;color:var(--mute);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td .sp .v{color:var(--org);font-weight:700}td .sp .dot{color:var(--mute)}
+</style>
+<section><div class="wrap">
+<h2>Tous les mots</h2>
+<table class="stack"><thead><tr><th>Écouter</th><th>Mot</th><th>Sens</th><th>Syllabes</th><th>Voyelle</th><th>Source</th></tr></thead><tbody id="list"></tbody></table>
+<p class="small">Les mots « Entraînement » ont été ajoutés pour s'exercer sur la même règle ; ils ne viennent pas de ton cours.</p>
+</div></section>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-bottom:40px}
+.tip{background:var(--soft);border-radius:16px;padding:16px}.tip h3{margin:0 0 6px;font-size:18px}.tip p{margin:0 0 10px}
+footer{padding:20px 0 40px}
+</style>
+<section><div class="wrap">
+<h2>À l'oreille</h2>
+<div class="tips">
+<div class="tip"><h3>La finale -en</h3><p>Le e de -en est un « e » muet, et le n final est souvent avalé : nemen ≈ « néé-meu ».</p><button class="say" data-say="nemen">Écouter nemen</button></div>
+<div class="tip"><h3>Le d final</h3><p>En fin de mot, d se prononce t : blad ≈ « blat ».</p><button class="say" data-say="blad">Écouter blad</button></div>
+<div class="tip"><h3>Le g</h3><p>Il se prononce dans la gorge, un peu comme la jota espagnole : legt ≈ « lèkht ».</p><button class="say" data-say="legt">Écouter legt</button></div>
+<div class="tip"><h3>Le v initial</h3><p>Aux Pays-Bas, il tire souvent vers le f : vader ≈ « faa-deu ».</p><button class="say" data-say="vader">Écouter vader</button></div>
+</div>
+</div></section>
+</div>
+<style>
+.qcard{margin-top:-74px}
+.sent{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,6vw,48px);line-height:1.25;text-align:center;margin:22px 0 6px;overflow-wrap:anywhere}
+.sent .gap{display:inline-block;min-width:2.6em;border-bottom:4px solid var(--org);color:var(--org)}
+.ctx{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ctx span{background:var(--soft);border-radius:99px;padding:4px 12px;font-size:15px}
+.emo{font-size:72px;text-align:center;line-height:1.1;margin-top:18px}
+.inf{text-align:center;margin:0 0 4px;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0 4px}
+.opts button{font-family:Fraunces,Georgia,serif;font-size:24px;min-height:64px;border-width:2px;border-color:var(--blue);color:var(--blue)}
+.opts.long button{font-family:Figtree,system-ui,sans-serif;font-size:18px;font-weight:600}
+.opts button.good{background:var(--blue);color:var(--bg)}
+.opts button.wrong{border-color:var(--bad);color:var(--bad)}
+.opts button:disabled{cursor:default}.opts button:disabled:not(.good):not(.wrong){opacity:.4}
+.fbq{margin-top:14px;border-radius:14px;padding:16px;background:var(--soft)}
+.fbq b.ok{color:var(--blue)}.fbq b.ko{color:var(--bad)}
+.src{display:block;text-align:center;margin-top:4px}
+.verbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.vb{border:1px solid var(--line);border-radius:16px;padding:16px}
+.vb .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.vb .hd button{font-family:Fraunces,Georgia,serif;font-size:26px;border:0;padding:4px 0;background:none}
+.vb table{margin:6px 0 8px}.vb td{padding:4px 4px}
+.vb td:first-child{color:var(--mute);width:5.5em}
+.vb td .say{min-height:36px;padding:4px 10px;font-weight:600}
+.vb td.pr{color:var(--mute);font-size:14px}
+.vb tr.inv td{background:var(--soft)}
+.vb .nb{margin:0;font-size:14px}
+.box{border-radius:18px;padding:20px;background:var(--soft);display:grid;gap:14px}
+.box .ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.box .ex button{justify-content:space-between;background:var(--bg);font-size:18px;width:100%}
+.box .ex s{color:var(--bad)}
+.pro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.pro button{display:grid;justify-items:start;gap:2px;text-align:start;padding:12px 14px;background:var(--soft);border:0}
+.pro b{font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:600}
+.pro .sub{font-size:13px;color:var(--mute)}
+.vt td .say{min-height:36px;padding:4px 10px}
+.thermo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.thermo button{display:grid;justify-items:center;gap:4px;padding:16px;background:var(--soft);border:0}
+.thermo .deg{font-family:Fraunces,Georgia,serif;font-size:40px}
+.thermo .ans{font-size:15px;min-height:2.6em}
+</style>
+
+<!-- ============ LEÇON 2 : pronoms et verbes ============ -->
+<div id="L2" hidden>
+<div class="wrap qcard"><div class="card">
+<div class="bar">
+<div class="seg" role="group" aria-label="Exercice">
+<button data-q="L2" data-set="verbes" aria-pressed="true">Verbes</button><button data-q="L2" data-set="inv" aria-pressed="false">Inversion</button><button data-q="L2" data-set="pro" aria-pressed="false">Pronoms</button>
+</div>
+<label class="tg"><input type="checkbox" data-hidefr="L2"> Cacher la traduction</label>
+</div>
+<div class="prog"><i data-pg="L2"></i></div>
+<div class="small" data-cnt="L2"></div>
+<div data-play="L2"><p class="q">Chargement…</p></div>
+</div></div>
+
+<section><div class="wrap">
+<h2>Les pronoms</h2>
+<div class="pro" id="pros"></div>
+<p class="small">Le son <b>ij</b> ressemble à « èï » : un è ouvert qui glisse vers i. Le <b>h</b> se prononce, c'est un souffle léger. À l'oral, on entend souvent les formes courtes <b>je</b>, <b>ze</b> et <b>we</b>, qui se conjuguent pareil. <b>zij</b> veut dire « elle » ou « ils / elles » : c'est le verbe qui montre la différence (zij <b>spreekt</b> / zij <b>spreken</b>).</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>La règle de l'inversion</h2>
+<div class="box">
+<p style="margin:0;max-width:70ch">Normalement, avec <b>jij</b>, on ajoute un <b>t</b> au radical : <i>jij komt</i>. Mais quand le verbe passe <b>devant jij</b> (question, ou phrase qui commence par un autre mot), le <b>t disparaît</b> : <i>kom jij ?</i></p>
+<div class="ex" id="invex"></div>
+<p class="small" style="margin:0">Ça ne vaut que pour <b>jij / je</b>. Avec hij et zij, le t reste : <i>komt hij ?</i> Au pluriel, rien ne change non plus : <i>komen jullie ?</i> Pour <i>heten</i>, le t fait partie du radical (heet), donc il reste : <i>hoe heet jij ?</i></p>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Les 6 verbes</h2>
+<p style="margin-top:-6px;max-width:70ch">Le <b>radical</b> est l'infinitif sans <i>-en</i>. <b>ik</b> + radical ; <b>jij / hij / zij</b> + radical + t ; <b>wij / jullie / zij</b> (pluriel) + l'infinitif. On ajuste l'orthographe pour garder le son de la voyelle (la règle kort / lang) : wo|nen → ik <b>woon</b>, heb|ben → ik <b>heb</b>.</p>
+<div class="verbs" id="verbs"></div>
+</div></section>
+<div style="height:40px"></div>
+</div>
+
+<!-- ============ LEÇON 3 : possessifs ============ -->
+<div id="L3" hidden>
+<div class="wrap qcard"><div class="card">
+<div class="bar">
+<div class="seg" role="group" aria-label="Exercice">
+<button data-q="L3" data-set="poss" aria-pressed="true">Het is … (objets)</button><button data-q="L3" data-set="van" aria-pressed="false">… is van …</button><button data-q="L3" data-set="tout" aria-pressed="false">Tout</button>
+</div>
+<label class="tg"><input type="checkbox" data-hidefr="L3"> Cacher la traduction</label>
+</div>
+<div class="prog"><i data-pg="L3"></i></div>
+<div class="small" data-cnt="L3"></div>
+<div data-play="L3"><p class="q">Chargement…</p></div>
+</div></div>
+
+<section><div class="wrap">
+<h2>Qui possède ?</h2>
+<div class="pro" id="poss"></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>ons ou onze ?</h2>
+<div class="box">
+<p style="margin:0;max-width:70ch">C'est le seul possessif qui change selon l'objet. <b>onze</b> devant un mot en <b>de</b> et devant un pluriel ; <b>ons</b> devant un mot en <b>het</b> au singulier. Les autres (mijn, jouw, zijn, haar, jullie, hun) ne changent jamais.</p>
+<div class="ex">
+<button class="say" data-say="de tafel, onze tafel"><span>de tafel</span><span>→</span><b>onze tafel</b></button>
+<button class="say" data-say="de deur, onze deur"><span>de deur</span><span>→</span><b>onze deur</b></button>
+<button class="say" data-say="de lerares, onze lerares"><span>de lerares</span><span>→</span><b>onze lerares</b></button>
+<button class="say" data-say="het boek, ons boek"><span>het boek</span><span>→</span><b>ons boek</b></button>
+<button class="say" data-say="het raam, ons raam"><span>het raam</span><span>→</span><b>ons raam</b></button>
+<button class="say" data-say="de boeken, onze boeken"><span>de boeken</span><span>→</span><b>onze boeken</b></button>
+</div>
+<p class="small" style="margin:0">Pour savoir si un mot est en de ou en het, il faut l'apprendre avec son article. C'est pour ça que le vocabulaire ci-dessous est donné avec de / het.</p>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Le vocabulaire de la classe</h2>
+<table class="stack vt"><thead><tr><th>Écouter</th><th>Mot</th><th>Sens</th><th>Prononciation</th></tr></thead><tbody id="vocab3"></tbody></table>
+<p class="small">Quelques mots changent entre la Belgique et les Pays-Bas : <i>de gom</i> (BE) / <i>de gum</i> (NL), <i>de lat</i> (BE) / <i>de liniaal</i> (NL), <i>de pennenzak</i> (BE) / <i>het etui</i> (NL). Le module garde les mots belges de ton cours.</p>
+</div></section>
+<div style="height:40px"></div>
+</div>
+
+<!-- ============ LEÇON 4 : het weer ============ -->
+<div id="L4" hidden>
+<div class="wrap qcard"><div class="card">
+<div class="bar">
+<div class="seg" role="group" aria-label="Exercice">
+<button data-q="L4" data-set="weer" aria-pressed="true">Quel temps fait-il ?</button>
+</div>
+<label class="tg"><input type="checkbox" data-hidefr="L4"> Cacher la traduction</label>
+</div>
+<div class="prog"><i data-pg="L4"></i></div>
+<div class="small" data-cnt="L4"></div>
+<div data-play="L4"><p class="q">Chargement…</p></div>
+</div></div>
+
+<section><div class="wrap">
+<h2>Hoe is het weer ?</h2>
+<p style="margin-top:-6px;max-width:70ch">Deux façons de demander : <button class="say" data-say="Hoe is het weer?">Hoe is het weer ?</button> <button class="say" data-say="Wat voor weer is het?">Wat voor weer is het ?</button></p>
+<table class="stack vt"><thead><tr><th>Écouter</th><th>Expression</th><th>Sens</th><th>Prononciation</th></tr></thead><tbody id="vocab4"></tbody></table>
+<p class="small">Deux constructions : <b>het is</b> + adjectif (het is koud, het is bewolkt) ou <b>het</b> + verbe (het regent, het waait). Le verbe se conjugue avec t comme pour hij : regenen → het regen<b>t</b>.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Hoeveel graden is het ?</h2>
+<p style="margin-top:-6px;max-width:70ch">On demande aussi : <button class="say" data-say="Wat is de temperatuur?">Wat is de temperatuur ?</button> Sous zéro, on dit <b>min</b> : -5 = <i>min vijf graden</i>. <b>Spreekoefening</b> : dis la température à voix haute, puis touche le thermomètre pour vérifier.</p>
+<div class="thermo" id="thermo"></div>
+<p class="small">Les nombres de 21 à 99 se disent à l'envers : l'unité, puis <i>en</i>, puis la dizaine. 26 = zes-en-twintig (« six et vingt »).</p>
+</div></section>
+<div style="height:40px"></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ico='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
+const say=(t,s)=>window.nlSay&&window.nlSay(t,s);
+const cap=w=>w[0].toUpperCase()+w.slice(1);
+const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
+const capAt=(s)=>{const p=s.indexOf('___');return p===0||/[.?!–]\s*$/.test(s.slice(0,p))};
+const fill=(s,w)=>s.replace('___',capAt(s)?cap(w):w);
+
+/* ---------- moteur d'exercice commun ---------- */
+function quiz(L,items,sets){
+  const q=s=>document.querySelector('[data-'+s+'="'+L+'"]');
+  const play=q('play'),pg=q('pg'),cnt=q('cnt'),hf=q('hidefr');
+  let set=Object.keys(sets)[0],deck=[],i=0,ok=0,bad=[],done=false;
+  const start=l=>{deck=shuf(l);i=0;ok=0;bad=[];show()};
+  const pool=()=>items.filter(sets[set]);
+  function show(){
+    const n=deck.length;done=false;pg.style.width=(i/n*100)+'%';
+    if(i>=n){
+      cnt.textContent='Série terminée';
+      play.innerHTML='<div class="word">'+ok+' / '+n+'</div><p class="fr">'+(bad.length?'À revoir : '+bad.map(x=>x.full).join(' · '):'Sans faute. Goed gedaan !')+'</p><div class="listen">'+(bad.length?'<button class="next" data-act="rv">Revoir mes erreurs</button>':'')+'<button data-act="again">Nouvelle série</button></div>';
+      return;
+    }
+    const x=deck[i];
+    cnt.textContent=(i+1)+' sur '+n+' · '+ok+' bonne'+(ok>1?'s':'')+' réponse'+(ok>1?'s':'');
+    const opts=(x.fixed?x.o:shuf(x.o)).map(o=>'<button data-o="'+o+'">'+(x.s&&capAt(x.s)?cap(o):o)+'</button>').join('');
+    play.innerHTML=(x.top||'')+(x.s?'<div class="sent" data-st>'+x.s.replace('___','<span class="gap">&nbsp;</span>')+'</div>':'')+
+      '<p class="fr" data-fr>'+(hf.checked?'':x.f)+'</p>'+(x.c===0?'<span class="small src">phrase d\'entraînement, pas du cours</span>':'')+(x.help||'')+
+      '<div class="opts'+(x.longOpts?' long':'')+'">'+opts+'</div><div class="fbq" hidden></div>';
+  }
+  function answer(o){
+    if(done)return;done=true;
+    const x=deck[i],good=x.a.includes(o.toLowerCase());
+    if(good)ok++;else bad.push(x);
+    play.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;const t=b.dataset.o.toLowerCase();if(x.a.includes(t)&&(good?t===o.toLowerCase():t===x.a[0]))b.classList.add('good');else if(t===o.toLowerCase())b.classList.add('wrong')});
+    const shown=good?o.toLowerCase():x.a[0];
+    const st=play.querySelector('[data-st]');if(st)st.innerHTML=x.s.replace('___','<span class="gap">'+(capAt(x.s)?cap(shown):shown)+'</span>');
+    play.querySelector('[data-fr]').textContent=x.f;
+    x.full=x.s?fill(x.s,shown):(x.say||x.a[0]);
+    const fb=play.querySelector('.fbq');fb.hidden=false;
+    fb.innerHTML='<p style="margin:0 0 6px"><b class="'+(good?'ok':'ko')+'">'+(good?'Juist !':'Fout.')+'</b> '+(good?'':'La bonne réponse est <b>'+(x.say||x.a[0])+'</b>. ')+x.why+'</p>'+
+      (x.pr?'<p class="small" style="margin:0 0 12px">Prononciation : '+x.pr+'</p>':'')+
+      '<div class="listen" style="justify-content:flex-start"><button class="say" data-act="ls">'+ico+' Écouter</button><button class="say" data-act="sl">'+ico+' Lentement</button><button class="next" data-act="nx">'+(i+1<deck.length?'Suivant':'Voir le score')+'</button></div>';
+    say(x.full);
+    fb.querySelector('[data-act=nx]').focus({preventScroll:true});
+  }
+  play.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;const x=deck[i],act=b.dataset.act;
+    if(b.dataset.o)answer(b.dataset.o);
+    else if(act==='ls')say(x.full);else if(act==='sl')say(x.full,1);
+    else if(act==='nx'){i++;show()}else if(act==='rv')start(bad.slice());else if(act==='again')start(pool());
+  });
+  document.querySelectorAll('[data-q="'+L+'"]').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-q="'+L+'"]').forEach(o=>o.setAttribute('aria-pressed',o===b));set=b.dataset.set;start(pool());
+  }));
+  hf.addEventListener('change',()=>{if(!done&&i<deck.length)play.querySelector('[data-fr]').textContent=hf.checked?'':deck[i].f});
+  document.addEventListener('keydown',e=>{
+    if($(L).hidden||e.target.tagName==='INPUT'||done||i>=deck.length)return;
+    const n=parseInt(e.key,10),bs=play.querySelectorAll('.opts button');if(n>=1&&n<=bs.length)answer(bs[n-1].dataset.o);
+  });
+  start(pool());
+}
+
+/* ================= LEÇON 2 ================= */
+const VB=[
+{i:'zijn',f:'être',p:'zèïn',ik:['ben','bènn'],jij:['bent','bènt'],hij:['is','iss'],mv:['zijn','zèïn'],inv:'ben',o:['ben','bent','is','zijn'],
+ nb:"Irrégulier : à apprendre par cœur. Ben jij ? suit quand même la règle : pas de t devant jij."},
+{i:'heten',f:"s'appeler",p:'héé-teu',ik:['heet','héét'],jij:['heet','héét'],hij:['heet','héét'],mv:['heten','héé-teu'],inv:'heet',o:['heet','heett','heten'],
+ nb:"he|ten : syllabe ouverte, e long, donc radical heet. Il finit déjà par t : on n'en ajoute pas un deuxième."},
+{i:'komen',f:'venir',p:'kôô-meu',ik:['kom','kom'],jij:['komt','komt'],hij:['komt','komt'],mv:['komen','kôô-meu'],inv:'kom',o:['kom','komt','komen'],
+ nb:"Exception de prononciation : le o est long dans komen (ko|men), mais court dans kom / komt, comme dans « bol »."},
+{i:'wonen',f:'habiter',p:'wôô-neu',ik:['woon','wôôn'],jij:['woont','wôônt'],hij:['woont','wôônt'],mv:['wonen','wôô-neu'],inv:'woon',o:['woon','woont','wonen'],
+ nb:"wo|nen : o long, donc on double la voyelle dans le radical : woon. Le w néerlandais se dit entre v et w, lèvre du bas contre les dents."},
+{i:'spreken',f:'parler',p:'spréé-keu',ik:['spreek','spréék'],jij:['spreekt','spréékt'],hij:['spreekt','spréékt'],mv:['spreken','spréé-keu'],inv:'spreek',o:['spreek','spreekt','spreken'],
+ nb:"spre|ken : e long, donc radical spreek avec ee. On entend bien le k puis le t : « spréékt »."},
+{i:'hebben',f:'avoir',p:'hè-beu',ik:['heb','hèp'],jij:['hebt','hèpt'],hij:['heeft','héft'],mv:['hebben','hè-beu'],inv:'heb',o:['heb','hebt','heeft','hebben'],
+ nb:"heb|ben : la consonne double devient simple : heb. Le b final se prononce p : « hèp ». Irrégulier avec hij / zij : heeft."}
+];
+const vb=Object.fromEntries(VB.map(v=>[v.i,v]));
+const Q2=[
+['komen','Nassiba ___ uit België.','komt','hij','Nassiba vient de Belgique.',1],
+['zijn','Zij ___ apothekersassistente.','is','hij','Elle est assistante en pharmacie.',1],
+['komen','Karim ___ uit Marokko.','komt','hij','Karim vient du Maroc.',1],
+['zijn','Hij ___ student.','is','hij','Il est étudiant.',1],
+['zijn','___ jij getrouwd?','ben','inv','Tu es marié(e) ?',1],
+['wonen','Nee, ik ___ samen met mijn vriend.','woon','ik','Non, je vis avec mon ami.',1],
+['spreken','___ Hassan en Mohamed Russisch?','spreken','mv','Hassan et Mohamed parlent-ils russe ?',1],
+['spreken','Nee, zij ___ Arabisch.','spreken','mv','Non, ils parlent arabe.',1],
+['komen','___ jij uit Burkina Faso?','kom','inv','Tu viens du Burkina Faso ?',1],
+['komen','Nee, ik ___ uit Nigeria.','kom','ik','Non, je viens du Nigeria.',1],
+['komen','___ jullie met de fiets naar school?','komen','mv','Vous venez à l\'école à vélo ?',1],
+['komen','Nee, wij ___ met de auto.','komen','mv','Non, nous venons en voiture.',1],
+['spreken','Paula en Roxana ___ Spaans.','spreken','mv','Paula et Roxana parlent espagnol.',1],
+['wonen','___ jullie al lang in België?','wonen','mv','Vous habitez en Belgique depuis longtemps ?',1],
+['wonen','Nee, wij ___ nog maar 5 maanden in België.','wonen','mv','Non, nous habitons en Belgique depuis 5 mois seulement.',1],
+['zijn','Veerle ___ onze lerares.','is','hij','Veerle est notre professeure.',1],
+['spreken','Zij ___ goed Nederlands.','spreekt','hij','Elle parle bien néerlandais.',1],
+['zijn','Wij ___ de cursisten van Veerle.','zijn','mv','Nous sommes les élèves de Veerle.',1],
+['hebben','Ik ___ een pen.','heb','ik',"J'ai un stylo.",1],
+['hebben','Jij ___ een hond.','hebt','jij','Tu as un chien.',1],
+['hebben','Hij ___ een fiets.','heeft','hij','Il a un vélo.',1],
+['hebben','Zij ___ een boek.','heeft','hij','Elle a un livre.',1],
+['hebben','Wij ___ een tafel.','hebben','mv','Nous avons une table.',1],
+['hebben','Jullie ___ een kat.','hebben','mv','Vous avez un chat.',1],
+['heten','Ik ___ Nassiba.','heet','ik',"Je m'appelle Nassiba.",0],
+['heten','Hoe ___ jij?','heet','inv',"Comment tu t'appelles ?",0],
+['heten','Hij ___ Karim.','heet','hij',"Il s'appelle Karim.",0],
+['wonen','Waar ___ jij?','woon','inv','Où habites-tu ?',0],
+['wonen','Jij ___ in Brussel.','woont','jij','Tu habites à Bruxelles.',0],
+['komen','Jij ___ uit Frankrijk.','komt','jij','Tu viens de France.',0],
+['spreken','___ jij Engels?','spreek','inv','Tu parles anglais ?',0],
+['zijn','Jij ___ student.','bent','jij','Tu es étudiant.',0]
+].map(([v,s,a,k,f,c])=>{
+  const V=vb[v],form=k==='ik'||k==='inv'?V.ik:V[k];
+  let why;
+  if(k==='inv')why=v==='heten'?"Le verbe est devant jij, mais heet garde son t : il fait partie du radical (he|ten → heet).":"Le verbe est devant jij : on enlève le t. jij "+V.jij[0]+" → "+a+" jij.";
+  else if(k==='mv')why="Pluriel (wij, jullie, zij) : on garde l'infinitif, même dans une question : "+V.mv[0]+".";
+  else if(v==='zijn')why=k==='ik'?"zijn est irrégulier : ik ben.":k==='jij'?"zijn est irrégulier : jij bent (jij est devant le verbe, le t reste).":"zijn est irrégulier : hij / zij is.";
+  else if(v==='heten')why="Le radical heet finit déjà par t : ik heet, jij heet, hij heet.";
+  else if(v==='hebben'&&k==='hij')why="Forme irrégulière : hij / zij heeft (et pas hebt).";
+  else if(k==='ik')why="Avec ik : le radical seul, sans t. "+v+" → ik "+a+".";
+  else if(k==='jij')why="jij est devant le verbe : radical + t. jij "+a+".";
+  else why="Un seul sujet (hij, zij, Nassiba, Veerle…) : radical + t.";
+  return {s,a:[a.toLowerCase()],o:V.o,f,c,why,k,pr:'<b>'+a+'</b> ≈ « '+form[1]+' »',
+    help:'<p class="inf"><button class="say" data-say="'+v+'">'+ico+' '+v+'</button> <span class="small">('+V.f+')</span></p>'};
+});
+const P=['ik','jij','hij','zij','wij','jullie'];
+const Q2p=[
+['Nassiba komt uit België. ___ is apothekersassistente.',['zij'],'Nassiba vient de Belgique. Elle est assistante en pharmacie.',"Nassiba est une femme : zij (forme courte ze)."],
+['Karim komt uit Marokko. ___ is student.',['hij'],'Karim vient du Maroc. Il est étudiant.',"Karim est un homme : hij."],
+['Ben jij getrouwd? – Nee, ___ woon samen met mijn vriend.',['ik'],'Tu es marié(e) ? Non, je vis avec mon ami.',"On te pose la question avec jij, tu réponds pour toi : ik. Et woon sans t, c'est bien la forme de ik."],
+['Spreken Hassan en Mohamed Russisch? – Nee, ___ spreken Arabisch.',['zij'],'Hassan et Mohamed parlent russe ? Non, ils parlent arabe.',"On parle de deux personnes : zij au pluriel (ze). Pas jullie : on ne s'adresse pas à eux."],
+['Kom ___ uit Burkina Faso? – Nee, ik kom uit Nigeria.',['jij'],'Tu viens du Burkina Faso ? Non, je viens du Nigeria.',"kom sans t devant le pronom : c'est l'inversion avec jij. La réponse avec ik le confirme."],
+['Komen jullie met de fiets naar school? – Nee, ___ komen met de auto.',['wij'],'Vous venez à vélo ? Non, nous venons en voiture.',"La question est posée avec jullie : on répond avec wij."],
+['Paula en Roxana spreken Spaans, ___ spreken geen Arabisch.',['zij'],'Paula et Roxana parlent espagnol, elles ne parlent pas arabe.',"Deux personnes dont on parle : zij au pluriel."],
+['Wonen ___ al lang in België? – Nee, wij wonen nog maar 5 maanden in België.',['jullie'],'Vous habitez en Belgique depuis longtemps ? Non, depuis 5 mois seulement.',"La réponse est avec wij, donc la question s'adressait à plusieurs personnes : jullie."],
+['Veerle is onze lerares. ___ spreekt goed Nederlands.',['zij'],'Veerle est notre professeure. Elle parle bien néerlandais.',"Veerle est une femme : zij. spreekt avec t : un seul sujet."],
+['___ zijn de cursisten van Veerle.',['wij','jullie','zij'],'Nous sommes les élèves de Veerle.',"zijn est au pluriel, donc wij, jullie et zij sont tous corrects. Le cours attend wij : « nous sommes les élèves de Veerle »."]
+].map(([s,a,f,why])=>({s,a,f,why,o:P,fixed:1,c:1,k:'pro'}));
+quiz('L2',Q2.concat(Q2p),{verbes:x=>x.k!=='pro',inv:x=>x.k==='inv',pro:x=>x.k==='pro'});
+
+$('invex').innerHTML=VB.map(v=>{const a='jij '+v.jij[0],b=cap(v.inv)+' jij?';
+  return '<button class="say" data-say="'+a+'. '+b+'">'+ico+'<span>'+(v.i==='heten'?a:a.replace(/t$/,'<s>t</s>'))+'</span><span>→</span><b>'+b+'</b></button>'}).join('');
+$('pros').innerHTML=[['ik','je','ik (i court)'],['jij / je','tu','yèï / yeu'],['hij','il','hèï (h soufflé)'],['zij / ze','elle','zèï / zeu'],['wij / we','nous','wèï / weu'],['jullie','vous','yu-li'],['zij / ze','ils, elles','zèï / zeu']].map(([p,f,pr])=>
+  '<button class="say" data-say="'+p.split(' / ')[0]+'"><b>'+p+'</b><span>'+f+'</span><span class="sub">≈ « '+pr+' »</span></button>').join('');
+const row=(l,w,pr,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td>'+l+'</td><td><button class="say" data-say="'+w+'">'+ico+' '+w+'</button></td><td class="pr">« '+pr+' »</td></tr>';
+$('verbs').innerHTML=VB.map(v=>'<div class="vb"><div class="hd"><button class="say" data-say="'+v.i+'">'+ico+' '+v.i+'</button><span class="small">'+v.f+' · « '+v.p+' »</span></div>'+
+  '<table><tbody>'+row('ik','ik '+v.ik[0],'ik '+v.ik[1])+row('jij','jij '+v.jij[0],'yèï '+v.jij[1])+row('hij / zij','hij '+v.hij[0],'hèï '+v.hij[1])+
+  row('inversion',cap(v.inv)+' jij?',v.ik[1]+' yèï','inv')+row('wij','wij '+v.mv[0],'wèï '+v.mv[1])+row('jullie','jullie '+v.mv[0],'yu-li '+v.mv[1])+row('zij (pl.)','zij '+v.mv[0],'zèï '+v.mv[1])+'</tbody></table>'+
+  '<p class="nb">'+v.nb+'</p><p style="margin:10px 0 0"><button class="say" data-say="ik '+v.ik[0]+', jij '+v.jij[0]+', hij '+v.hij[0]+', wij '+v.mv[0]+', jullie '+v.mv[0]+', zij '+v.mv[0]+'">'+ico+' Écouter toute la conjugaison</button></p></div>').join('');
+
+/* ================= LEÇON 3 ================= */
+const PO={ik:['mijn','mij','mèïn','mèï'],jij:['jouw','jou','yaou','yaou'],hij:['zijn','hem','zèïn','hèm'],zij:['haar','haar','haar','haar'],wij:['onze','ons','onzeu / ons','ons'],jullie:['jullie','jullie','yu-li','yu-li'],'zij (pl.)':['hun','hen','heun','hèn']};
+const FRP={ik:'moi',jij:'toi',hij:'lui',zij:'elle',wij:'nous',jullie:'vous','zij (pl.)':'eux, elles'};
+const OBJ={markeerstift:['de','le surligneur','mar-kéér-stift'],gom:['de','la gomme','khom'],stoel:['de','la chaise','stoul'],potlood:['het','le crayon','pot-lôôt'],lerares:['de','la professeure','léé-ra-rèss'],
+ 'blad papier':['het','la feuille de papier','blat pa-pir'],tafel:['de','la table','taa-feul'],boek:['het','le livre','bouk'],kapstok:['de','le portemanteau','kap-stok'],deur:['de','la porte','deur'],
+ pennenzak:['de','la trousse','pè-neu-zak'],laptop:['de','l\'ordinateur portable','lèp-top'],lat:['de','la règle','lat'],smartphone:['de','le smartphone','smart-fôôn'],rugzak:['de','le sac à dos','reukh-zak'],
+ tablet:['de','la tablette','tè-bleut'],schaar:['de','les ciseaux','skhaar'],lamp:['de','la lampe','lamp'],raam:['het','la fenêtre','raam'],klas:['de','la classe','klass'],bord:['het','le tableau','bort'],
+ pen:['de','le stylo','pèn'],hond:['de','le chien','hont'],fiets:['de','le vélo','fiits'],kat:['de','le chat','kat'],kookboek:['het','le livre de cuisine','kôôk-bouk']};
+const ALLP=['mijn','jouw','zijn','haar','ons','onze','jullie','hun'],ALLV=['mij','jou','hem','haar','ons','jullie','hen'];
+function opts(ans,all,extra){const r=[ans].concat(extra||[]);for(const o of shuf(all))if(r.length<4&&!r.includes(o))r.push(o);return r}
+const Q3=[['ik','markeerstift',1],['jij','gom',1],['hij','stoel',1],['zij','potlood',1],['wij','lerares',1],['jullie','blad papier',1],['zij (pl.)','tafel',1],
+['jij','boek',1],['jullie','kapstok',1],['wij','deur',1],['jij','pennenzak',1],['zij (pl.)','laptop',1],['ik','lat',1],['zij','smartphone',1],['jullie','rugzak',1],
+['wij','tablet',1],['ik','schaar',1],['hij','lerares',1],['hij','lamp',1],['jullie','raam',1],['zij (pl.)','klas',1],['ik','bord',1],['zij','stoel',1],
+['wij','boek',0],['wij','raam',0]].map(([p,w,c])=>{
+  const [art,fr,pr]=OBJ[w];let a=PO[p][0];if(p==='wij')a=art==='het'?'ons':'onze';
+  let why=p+' → '+a+'.';
+  if(p==='wij')why='wij → ons / onze. '+w+' est un mot en <b>'+art+'</b>, donc <b>'+a+'</b>'+(art==='het'?' (ons devant un mot en het).':' (onze devant un mot en de).');
+  if(p==='zij')why='zij (elle) → haar. Attention : zij au pluriel donnerait hun.';
+  if(p==='zij (pl.)')why='zij (ils, elles) → hun. Au singulier (elle), ce serait haar.';
+  if(p==='jij')why='jij → jouw (« yaou »). Ne pas confondre avec jullie (à vous).';
+  return {k:'poss',c,s:'Het is ___ '+w+'.',a:[a],o:opts(a,ALLP,p==='wij'?[a==='ons'?'onze':'ons']:[]),longOpts:0,
+    f:'C\'est '+({ik:'mon / ma',jij:'ton / ta',hij:'son / sa (à lui)',zij:'son / sa (à elle)',wij:'notre',jullie:'votre','zij (pl.)':'leur'})[p]+' '+fr.replace(/^(le |la |l'|les )/,'')+'.',
+    top:'<div class="ctx"><span>Possesseur : <b>'+p+'</b> ('+FRP[p]+')</span><span>Objet : '+art+' '+w+' ('+fr+')</span></div>',
+    why,pr:'<b>'+a+'</b> ≈ « '+(a==='ons'?'ons':a==='onze'?'onzeu':PO[p][2])+' » · <b>'+w+'</b> ≈ « '+pr+' »'};
+});
+const Q3v=[['ik','pen','De pen is van ___.'],['jij','hond','De hond is van ___.'],['hij','fiets','De fiets is van ___.'],['zij','boek','Het boek is van ___.'],['wij','tafel','De tafel is van ___.'],['jullie','kat','De kat is van ___.'],['zij (pl.)','kookboek','Het kookboek is van ___.']].map(([p,w,s])=>{
+  const a=PO[p][1],fr=OBJ[w][1];
+  return {k:'van',c:1,s,a:[a],o:opts(a,ALLV),f:cap(fr)+' est à '+FRP[p]+'.',
+    top:'<div class="ctx"><span>Possesseur : <b>'+p+'</b> ('+FRP[p]+')</span></div>',
+    why:'Après van, on utilise la forme « à moi, à toi… » : '+p+' → van '+a+'. Ça équivaut à « '+PO[p][0]+' "'+w+'" ».',pr:'<b>van '+a+'</b> ≈ « fan '+PO[p][3]+' »'};
+});
+quiz('L3',Q3.concat(Q3v),{poss:x=>x.k==='poss',van:x=>x.k==='van',tout:()=>1});
+$('poss').innerHTML=Object.entries(PO).map(([p,[a,v,pr]])=>'<button class="say" data-say="'+(p==='wij'?'ons, onze':a)+', van '+v+'"><span class="sub">'+p+' ('+FRP[p]+')</span><b>'+(p==='wij'?'ons / onze':a)+'</b><span>van '+v+'</span><span class="sub">≈ « '+pr+' »</span></button>').join('');
+$('vocab3').innerHTML=Object.entries(OBJ).map(([w,[art,fr,pr]])=>'<tr><td><button class="say" data-say="'+art+' '+w+'" aria-label="Écouter '+w+'">'+ico+'</button></td><td><b>'+art+' '+w+'</b></td><td>'+fr+'</td><td class="small">« '+(art==='de'?'deu':'hèt')+' '+pr+' »</td></tr>').join('');
+
+/* ================= LEÇON 4 ================= */
+const WE=[
+['☀️','Het is zonnig.','Il fait (du) soleil.','hèt iss zo-neukh','zonnig : deux n pour garder le o court. Le g final est le g guttural.'],
+['🌞','De zon schijnt.','Le soleil brille.','deu zon skhèïnt','Même sens que het is zonnig. sch = s + g guttural.'],
+['🌡️🔥','Het is warm.','Il fait chaud.','hèt iss warm','Le w néerlandais : entre v et w.'],
+['👍','Het is mooi weer.','Il fait beau.','hèt iss môï wéér','mooi : « môï ». weer : ee long devant r, presque « wiir ».'],
+['👎','Het is slecht weer.','Il fait mauvais.','hèt iss slèkht wéér','ch = g guttural : « slèkht ».'],
+['☁️☁️','Het is bewolkt.','Le ciel est nuageux.','hèt iss beu-wolkt','de wolk = le nuage → bewolkt.'],
+['🌧️','Het regent.','Il pleut.','hèt réé-kheunt','re|gen : e long, puis g guttural.'],
+['🌬️☂️','Het waait.','Il y a du vent.','hèt waaït','aai : un aa long suivi d\'un petit i.'],
+['🌨️','Het sneeuwt.','Il neige.','hèt snéé-oot','eeuw : é long qui glisse vers « ou ».'],
+['⛈️','Het onweert.','Il y a de l\'orage.','hèt on-wéért','het onweer = l\'orage. Avec de bliksem (l\'éclair) et de donder (le tonnerre).'],
+['☁️🧊','Het hagelt.','Il grêle.','hèt haa-kheult','ha|gel : a long, g guttural.'],
+['🥶','Het is koud.','Il fait froid.','hèt iss kaout','ou se dit « aou » et le d final se dit t : « kaout ».'],
+['🌡️❄️','Het vriest.','Il gèle.','hèt vriist','ie = « i » long. Le v tire vers f.']
+].map(([e,a,f,pr,why])=>({e,a:[a.toLowerCase()],disp:a,f,pr,why}));
+const Q4=WE.map(x=>{
+  const pool=WE.filter(y=>y!==x&&!(x.disp.includes('zon')&&y.disp.includes('zon')));
+  const o=[x.disp].concat(shuf(pool).slice(0,3).map(y=>y.disp));
+  return {k:'weer',c:1,top:'<div class="emo" aria-hidden="true">'+x.e+'</div><p class="q">Hoe is het weer?</p>',a:[x.disp.toLowerCase()],o,say:x.disp,longOpts:1,f:x.f,why:x.why,pr:'« '+x.pr+' »'};
+});
+quiz('L4',Q4,{weer:()=>1});
+const extra=[['Hoe is het weer vandaag?',"Quel temps fait-il aujourd'hui ?",'hou iss hèt wéér fan-daakh'],['Het is niet zo koud.','Il ne fait pas si froid.','hèt iss nit zô kaout'],['de wolk','le nuage','deu wolk'],['de bliksem',"l'éclair",'deu blik-seum'],['de donder','le tonnerre','deu don-deur']];
+$('vocab4').innerHTML=WE.map(x=>[x.e+' '+x.disp,x.f,x.pr,x.disp]).concat(extra.map(([a,b,c])=>[a,b,c,a])).map(([d,f,pr,s])=>'<tr><td><button class="say" data-say="'+s+'" aria-label="Écouter">'+ico+'</button></td><td><b>'+d+'</b></td><td>'+f+'</td><td class="small">« '+pr+' »</td></tr>').join('');
+const TH=[[8,'acht','akht'],[20,'twintig','twin-teukh'],[-5,'min vijf','min fèïf'],[-10,'min tien','min tiin'],[46,'zesenveertig','zè-seun-féér-teukh'],[3,'drie','drii'],[26,'zesentwintig','zè-seun-twin-teukh']];
+$('thermo').innerHTML=TH.map(([n,w,pr])=>'<button data-th="Het is '+w+' graden."><span class="deg">'+n+'°</span><span class="ans small"></span></button>').join('');
+$('thermo').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;const i=[...b.parentNode.children].indexOf(b),t=TH[i];
+  b.querySelector('.ans').innerHTML='<b>'+b.dataset.th+'</b><br>« hèt iss '+t[2]+' khraa-deu »';say(b.dataset.th)});
+}
+</script>
+
+
+<footer><div class="wrap"><p class="small">Voix de synthèse de ton appareil, réglée sur le néerlandais des Pays-Bas (nl-NL) : bonne pour s'entraîner, mais ce n'est pas un locuteur natif.</p></div></footer>
+
+<script>
+{
+const W=[
+{w:'kasten',f:'armoires',s:['kas','ten'],t:0,v:'a',a:'k',c:1,r:"kas|ten : deux consonnes (s, t) suivent le a et se partagent entre les syllabes. La syllabe kas est fermée : a court."},
+{w:'nemen',f:'prendre',s:['ne','men'],t:0,v:'e',a:'l',c:1,r:"ne|men : une seule consonne (m) suit le e et part avec la syllabe suivante. La syllabe ne est ouverte : e long."},
+{w:'vader',f:'père',s:['va','der'],t:0,v:'a',a:'l',c:1,r:"va|der : une seule consonne (d) après le a. Syllabe ouverte : a long."},
+{w:'mensen',f:'gens',s:['men','sen'],t:0,v:'e',a:'k',c:1,r:"men|sen : deux consonnes (n, s) après le e. Syllabe fermée : e court."},
+{w:'blad',f:'feuille',s:['blad'],t:0,v:'a',a:'k',c:1,r:"Une seule syllabe, qui finit par une consonne (d). Syllabe fermée : a court. Le d final se prononce t : « blat »."},
+{w:'sturen',f:'envoyer',s:['stu','ren'],t:0,v:'u',a:'l',c:1,r:"stu|ren : une seule consonne (r) après le u. Syllabe ouverte : u long, le même son que uu."},
+{w:'kennen',f:'connaître',s:['ken','nen'],t:0,v:'e',a:'k',c:1,r:"ken|nen : la consonne doublée (nn) ferme la syllabe ken. Syllabe fermée : e court. Doubler la consonne sert justement à garder la voyelle courte."},
+{w:'normaal',f:'normal',s:['nor','maal'],t:1,v:'aa',a:'l',c:1,r:"La syllabe accentuée est maal, avec une voyelle écrite double (aa) : toujours longue. Le o de nor, lui, est court."},
+{w:'legt',f:'pose, met (leggen)',s:['legt'],t:0,v:'e',a:'k',c:1,r:"Une seule syllabe, fermée par deux consonnes (g, t) : e court."},
+{w:'boven',f:'en haut, au-dessus',s:['bo','ven'],t:0,v:'o',a:'l',c:1,r:"bo|ven : une seule consonne (v) après le o. Syllabe ouverte : o long."},
+{w:'maken',f:'faire',s:['ma','ken'],t:0,v:'a',a:'l',c:0,r:"ma|ken : une seule consonne (k). Syllabe ouverte : a long."},
+{w:'bakken',f:'cuire',s:['bak','ken'],t:0,v:'a',a:'k',c:0,r:"bak|ken : consonne doublée (kk). Syllabe fermée : a court. Compare avec maken."},
+{w:'straat',f:'rue',s:['straat'],t:0,v:'aa',a:'l',c:0,r:"Voyelle écrite double (aa) : longue, même si la syllabe finit par t."},
+{w:'straten',f:'rues',s:['stra','ten'],t:0,v:'a',a:'l',c:0,r:"stra|ten : syllabe ouverte, un seul a suffit pour garder le son long (straat → straten)."},
+{w:'kat',f:'chat',s:['kat'],t:0,v:'a',a:'k',c:0,r:"Syllabe fermée par t : a court."},
+{w:'katten',f:'chats',s:['kat','ten'],t:0,v:'a',a:'k',c:0,r:"kat|ten : on double le t pour garder la syllabe fermée et le a court (kat → katten)."},
+{w:'boom',f:'arbre',s:['boom'],t:0,v:'oo',a:'l',c:0,r:"Voyelle écrite double (oo) : longue."},
+{w:'bomen',f:'arbres',s:['bo','men'],t:0,v:'o',a:'l',c:0,r:"bo|men : syllabe ouverte, un seul o suffit pour le son long (boom → bomen)."},
+{w:'bus',f:'bus',s:['bus'],t:0,v:'u',a:'k',c:0,r:"Syllabe fermée par s : u court."},
+{w:'muren',f:'murs',s:['mu','ren'],t:0,v:'u',a:'l',c:0,r:"mu|ren : syllabe ouverte, u long (muur → muren)."},
+{w:'pen',f:'stylo',s:['pen'],t:0,v:'e',a:'k',c:0,r:"Syllabe fermée par n : e court."},
+{w:'lopen',f:'marcher',s:['lo','pen'],t:0,v:'o',a:'l',c:0,r:"lo|pen : une seule consonne (p). Syllabe ouverte : o long."}
+];
+const S={a:{ipa:'[ɑ]',fr:"« a » bref et sombre, comme dans « pâte » mais coupé net."},aa:{ipa:'[aː]',fr:"« a » clair et tenu, comme dans « papa », en le prolongeant."},e:{ipa:'[ɛ]',fr:"« è » bref, comme dans « fête » mais court."},ee:{ipa:'[eː]',fr:"« é » tenu qui glisse légèrement vers « éi »."},o:{ipa:'[ɔ]',fr:"« o » ouvert et bref, comme dans « bol »."},oo:{ipa:'[oː]',fr:"« ô » tenu qui glisse légèrement vers « ôou »."},u:{ipa:'[ʏ]',fr:"son bref entre « u » et « eu », lèvres arrondies."},uu:{ipa:'[yː]',fr:"le « u » français, tenu (encore plus long devant r)."}};
+const P=[['a','man','homme','aa','maan','lune'],['e','pen','stylo','ee','peen','carotte'],['o','bot','os','oo','boot','bateau'],['u','dun','mince','uu','duur','cher']];
+const ico='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
+const $=id=>document.getElementById(id);
+const key=x=>x.a==='k'?x.v:(x.v.length>1?x.v:x.v+x.v);
+
+const ss=window.speechSynthesis;let V=null;
+function pick(){
+  if(!ss){$('vstat').textContent='Synthèse vocale indisponible dans ce navigateur';return}
+  const vs=ss.getVoices();
+  V=vs.find(v=>v.lang.replace('_','-').toLowerCase()==='nl-nl')||vs.find(v=>/^nl/i.test(v.lang))||null;
+  $('vstat').textContent=V?'Voix : '+V.name+' ('+V.lang.replace('_','-')+')':(vs.length?'Aucune voix néerlandaise sur cet appareil. Sur iPhone : Réglages › Accessibilité › Contenu énoncé › Voix › Néerlandais.':"Recherche d'une voix néerlandaise…");
+}
+if(ss){pick();ss.addEventListener('voiceschanged',pick);setTimeout(pick,1500)}else pick();
+window.nlSay=(t,s)=>say(t,s);
+function say(t,slow){if(!ss)return;try{ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='nl-NL';if(V)u.voice=V;u.rate=slow?.5:.9;ss.speak(u)}catch(e){}}
+
+function split(x,mark){return x.s.map((syl,n)=>{if(!mark||n!==x.t)return syl;const p=syl.indexOf(x.v);return syl.slice(0,p)+'<span class="v">'+x.v+'</span>'+syl.slice(p+x.v.length)}).join('<span class="dot">·</span>')}
+const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
+
+let set='cours',deck=[],i=0,ok=0,bad=[],answered=false;
+const pool=()=>W.filter(x=>set==='tout'||(set==='cours'?x.c:!x.c));
+function start(list){deck=shuf(list);i=0;ok=0;bad=[];show()}
+
+function show(){
+  const n=deck.length;answered=false;
+  $('pg').style.width=(i/n*100)+'%';
+  if(i>=n){
+    $('cnt').textContent='Série terminée';
+    $('play').innerHTML='<div class="word">'+ok+' / '+n+'</div><p class="fr">'+(bad.length?'À revoir : '+bad.map(x=>x.w).join(', '):'Sans faute. Goed gedaan !')+'</p><div class="listen">'+(bad.length?'<button class="next" data-act="rv">Revoir mes erreurs</button>':'')+'<button data-act="again">Nouvelle série</button></div>';
+    return;
+  }
+  const x=deck[i],hid=$('hide').checked;
+  $('cnt').textContent='Mot '+(i+1)+' sur '+n+' · '+ok+' bonne'+(ok>1?'s':'')+' réponse'+(ok>1?'s':'');
+  $('play').innerHTML='<div class="word" id="wd">'+(hid?'?':x.w)+'</div><p class="fr" id="tr2">'+(hid?'':x.f)+'</p>'+
+    '<div class="listen"><button class="say" data-act="ls">'+ico+' Écouter</button><button class="say" data-act="sl">'+ico+' Lentement</button></div>'+
+    '<p class="q">'+(x.s.length>1?'La voyelle de la syllabe accentuée est-elle':'La voyelle est-elle')+' courte ou longue ?</p>'+
+    '<div class="big"><button class="k" data-a="k">Kort</button><button class="l" data-a="l">Lang</button></div><div id="fb" hidden></div>';
+}
+
+function answer(a){
+  if(answered)return;answered=true;
+  const x=deck[i],good=a===x.a,k=key(x),s=S[k];
+  if(good)ok++;else bad.push(x);
+  document.querySelectorAll('.big button').forEach(b=>{b.disabled=true;if(b.dataset.a===a)b.classList.add('sel')});
+  $('wd').innerHTML=split(x,1);$('tr2').textContent=x.f;
+  const fb=$('fb');fb.hidden=false;
+  fb.innerHTML='<p style="margin:0 0 6px"><b class="'+(good?'ok':'ko')+'">'+(good?'Juist !':'Fout.')+'</b> La voyelle est <b>'+(x.a==='k'?'courte (kort)':'longue (lang)')+'</b>.</p>'+
+    '<p style="margin:0 0 6px">'+x.r+'</p><p class="small" style="margin:0 0 12px">Son '+k+' '+s.ipa+' : '+s.fr+'</p>'+
+    '<div class="listen" style="justify-content:flex-start"><button class="say" data-act="ls">'+ico+' Réécouter</button><button class="next" data-act="nx">'+(i+1<deck.length?'Mot suivant':'Voir le score')+'</button></div>';
+  say(x.w);
+  fb.querySelector('[data-act=nx]').focus({preventScroll:true});
+}
+
+$('play').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const x=deck[i],act=b.dataset.act;
+  if(b.dataset.a)answer(b.dataset.a);
+  else if(act==='ls')say(x.w);
+  else if(act==='sl')say(x.w,1);
+  else if(act==='nx'){i++;show();if(i<deck.length)say(deck[i].w)}
+  else if(act==='rv'){start(bad.slice());say(deck[0].w)}
+  else if(act==='again'){start(pool());say(deck[0].w)}
+});
+document.addEventListener('keydown',e=>{
+  if($('L1').hidden||e.target.tagName==='INPUT')return;
+  if(!answered&&i<deck.length){if(e.key==='k'||e.key==='ArrowLeft')answer('k');else if(e.key==='l'||e.key==='ArrowRight')answer('l');else if(e.key===' '){e.preventDefault();say(deck[i].w)}}
+});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.seg button').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  set=b.dataset.set;start(pool());say(deck[0].w);
+}));
+$('hide').addEventListener('change',()=>{if(!answered&&i<deck.length){const h=$('hide').checked;$('wd').textContent=h?'?':deck[i].w;$('tr2').textContent=h?'':deck[i].f}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+
+$('pairs').innerHTML=P.map(([k,w1,f1,l,w2,f2])=>'<div class="pair"><div><span class="tag tk">kort · '+k+' '+S[k].ipa+'</span><br><button class="say w" data-say="'+w1+'">'+ico+' '+w1+' <span class="small">('+f1+')</span></button><p class="small">'+S[k].fr+'</p></div><div><span class="tag tl">lang · '+l+' '+S[l].ipa+'</span><br><button class="say w" data-say="'+w2+'">'+ico+' '+w2+' <span class="small">('+f2+')</span></button><p class="small">'+S[l].fr+'</p></div><button class="say" data-say="'+w1+', '+w2+'">'+ico+' Écouter les deux</button></div>').join('');
+
+$('list').innerHTML=W.map(x=>'<tr><td><button class="say" data-say="'+x.w+'" aria-label="Écouter '+x.w+'">'+ico+'</button></td><td><b>'+x.w+'</b></td><td>'+x.f+'</td><td class="sp">'+split(x,1)+'</td><td><span class="tag '+(x.a==='k'?'tk">kort':'tl">lang')+'</span> '+key(x)+'</td><td class="small">'+(x.c?'cours':'entraînement')+'</td></tr>').join('');
+
+start(pool());
+}
+</script>
+<script>
+{
+const T={L1:['Kort of lang ?','Voyelle courte ou longue : écoute le mot, choisis, puis vérifie avec la coupure en syllabes.'],
+L2:['Ik, jij, hij, zij…','Les pronoms, les verbes zijn, heten, komen, wonen, spreken et hebben, et l\'inversion : jij komt, mais kom jij ?'],
+L3:['Mijn, jouw, zijn…','Les possessifs avec les objets de la classe : het is mijn pen, de pen is van mij.'],
+L4:['Het weer','Le temps qu\'il fait et les degrés : het regent, het is koud, het is min vijf graden.']};
+function go(l){
+  if(!T[l])l='L2';
+  for(const k in T)document.getElementById(k).hidden=k!==l;
+  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  document.getElementById('h1').textContent=T[l][0];document.getElementById('hp').textContent=T[l][1];
+  try{localStorage.setItem('nl-lesson',l)}catch(e){}
+  window.speechSynthesis&&speechSynthesis.cancel();
+}
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.l);scrollTo(0,0)}));
+let s='L2';try{s=localStorage.getItem('nl-lesson')||'L2'}catch(e){}
+go(s);
+}
+</script>
+<script>
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))}
+</script>
+</body>
+</html>
