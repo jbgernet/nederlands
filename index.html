@@ -47,7 +47,9 @@ header p{margin:8px 0 0;opacity:.88;max-width:60ch}
 <nav class="lessons" aria-label="Leçons"><button data-l="L1">1 · Kort of lang</button><button data-l="L2">2 · Pronoms et verbes</button><button data-l="L3">3 · Mijn, jouw, zijn…</button><button data-l="L4">4 · Het weer</button></nav>
 <h1 id="h1">Kort of lang ?</h1>
 <p id="hp"></p>
-<span class="chip" id="vstat">Recherche d'une voix néerlandaise…</span>
+<div class="vbox"><label class="chip" for="vsel">Voix <select id="vsel" aria-label="Choisir la voix"><option>Recherche d'une voix néerlandaise…</option></select></label><button class="chip" id="vtest" type="button">Tester</button></div>
+<p class="small vhint" id="vstat"></p>
+<style>.vbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#vsel{font:inherit;color:inherit;background:transparent;border:0;max-width:62vw;padding:0 2px}#vsel option{color:#13213b}#vtest{cursor:pointer;border:0;color:inherit;font:inherit}.vhint{color:inherit;opacity:.85;margin:8px 0 0}</style>
 </div></header>
 <div id="L1">
 
@@ -555,12 +557,28 @@ const $=id=>document.getElementById(id);
 const key=x=>x.a==='k'?x.v:(x.v.length>1?x.v:x.v+x.v);
 
 const ss=window.speechSynthesis;let V=null;
+// Qualité : Premium > Améliorée > standard ; voix « fantaisie » (Eloquence, Novelty) en dernier.
+function vq(v){const t=(v.name+' '+v.voiceURI).toLowerCase();
+  if(/premium/.test(t))return 3;if(/enhanced|amélioré|améliorée|verbessert|verbeterd|natural|neural|online/.test(t))return 2;
+  if(/eloquence|novelty|speech\.synthesis|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|bahh|bells|boing|bubbles|cellos|wobble|jester|organ|superstar|trinoids|whisper|zarvox|albert|bad news|good news/.test(t))return 0;return 1}
+const vl=v=>v.lang.replace('_','-').toLowerCase();
+const qn=['fantaisie','standard','améliorée','premium'];
 function pick(){
-  if(!ss){$('vstat').textContent='Synthèse vocale indisponible dans ce navigateur';return}
-  const vs=ss.getVoices();
-  V=vs.find(v=>v.lang.replace('_','-').toLowerCase()==='nl-nl')||vs.find(v=>/^nl/i.test(v.lang))||null;
-  $('vstat').textContent=V?'Voix : '+V.name+' ('+V.lang.replace('_','-')+')':(vs.length?'Aucune voix néerlandaise sur cet appareil. Sur iPhone : Réglages › Accessibilité › Contenu énoncé › Voix › Néerlandais.':"Recherche d'une voix néerlandaise…");
+  const sel=$('vsel'),st=$('vstat');
+  if(!ss){sel.innerHTML='<option>Synthèse vocale indisponible</option>';return}
+  const vs=ss.getVoices().filter(v=>/^nl/i.test(v.lang));
+  if(!vs.length){sel.innerHTML='<option>Aucune voix néerlandaise</option>';V=null;
+    st.textContent=ss.getVoices().length?'Sur iPhone : Réglages › Accessibilité › Contenu énoncé › Voix › Néerlandais.':'';return}
+  vs.sort((x,y)=>(vl(y)==='nl-nl')-(vl(x)==='nl-nl')||vq(y)-vq(x)||x.name.localeCompare(y.name));
+  let saved='';try{saved=localStorage.getItem('nl-voice')||''}catch(e){}
+  V=vs.find(v=>v.voiceURI===saved)||vs[0];
+  sel.innerHTML=vs.map((v,i)=>'<option value="'+i+'"'+(v===V?' selected':'')+'>'+v.name.replace(/\s*\(.*\)$/,'')+' · '+v.lang.replace('_','-')+' · '+qn[vq(v)]+'</option>').join('');
+  sel.onchange=()=>{V=vs[+sel.value];try{localStorage.setItem('nl-voice',V.voiceURI)}catch(e){}hint(vs);say('Hallo, ik ben '+V.name.replace(/\s*\(.*\)$/,'')+'.')};
+  hint(vs);
 }
+function hint(vs){const best=Math.max(...vs.map(vq));
+  $('vstat').textContent=best<2?'Pour une voix plus naturelle sur iPhone : Réglages › Accessibilité › Contenu énoncé › Voix › Néerlandais, puis télécharge une voix « Améliorée » ou « Premium » et rouvre l\'app.':''}
+$('vtest').onclick=()=>say('Goedemorgen! Hoe gaat het met jou?');
 if(ss){pick();ss.addEventListener('voiceschanged',pick);setTimeout(pick,1500)}else pick();
 window.nlSay=(t,s)=>say(t,s);
 function say(t,slow){if(!ss)return;try{ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='nl-NL';if(V)u.voice=V;u.rate=slow?.5:.9;ss.speak(u)}catch(e){}}
