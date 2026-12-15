@@ -44,7 +44,7 @@ header p{margin:8px 0 0;opacity:.88;max-width:60ch}
 .lessons button[aria-pressed=true]{background:#fff;color:#1f3f8f;font-weight:700}
 </style>
 <header><div class="wrap">
-<nav class="lessons" aria-label="Leçons"><button data-l="L1">1 · Kort of lang</button><button data-l="L2">2 · Pronoms et verbes</button><button data-l="L3">3 · Mijn, jouw, zijn…</button><button data-l="L4">4 · Het weer</button></nav>
+<nav class="lessons" aria-label="Leçons"><button data-l="L1">1 · Kort of lang</button><button data-l="L2">2 · Pronoms et verbes</button><button data-l="L3">3 · Mijn, jouw, zijn…</button><button data-l="L4">4 · Het weer</button><button data-l="L5">5 · De nummers</button></nav>
 <h1 id="h1">Kort of lang ?</h1>
 <p id="hp"></p>
 <div class="vbox"><label class="chip" for="vsel">Voix <select id="vsel" aria-label="Choisir la voix"><option>Recherche d'une voix néerlandaise…</option></select></label><button class="chip" id="vtest" type="button">Tester</button></div>
@@ -303,6 +303,57 @@ footer{padding:20px 0 40px}
 <div style="height:40px"></div>
 </div>
 
+<div id="L5" hidden>
+<style>
+.digit{font-family:Fraunces,Georgia,serif;font-size:76px;text-align:center;line-height:1.1;margin-top:14px}
+.hear{display:flex;justify-content:center;gap:10px;margin-top:14px}.hear .say{padding:12px 20px;font-weight:700}
+.nb100{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:640px}
+.nb100 button{padding:9px 0;min-height:0;border:0;background:var(--soft);font-weight:600;font-variant-numeric:tabular-nums}
+.nb100 button.zero{grid-column:1/-1;justify-self:start;padding:9px 18px}
+.nb100 button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.nbout{min-height:3.4em;margin:12px 0;font-size:18px}.nbout b{font-family:Fraunces,Georgia,serif;font-size:28px;color:var(--blue)}
+.rule{background:var(--soft);border-radius:16px;padding:14px 18px;margin:12px 0;max-width:70ch}
+.rule .say{margin:3px 4px 3px 0}
+.nbtab td,.nbtab th{padding:6px 10px}
+</style>
+<div class="wrap qcard"><div class="card">
+<div class="bar">
+<div class="seg" role="group" aria-label="Exercice">
+<button data-q="L5" data-set="ecoute" aria-pressed="true">J'écoute</button>
+<button data-q="L5" data-set="lis">J'écris</button>
+<button data-q="L5" data-set="piege">Pièges</button>
+</div>
+<label class="tg" style="display:none"><input type="checkbox" data-hidefr="L5"> Cacher la traduction</label>
+</div>
+<div class="prog"><i data-pg="L5"></i></div>
+<div class="small" data-cnt="L5"></div>
+<div data-play="L5"><p class="q">Chargement…</p></div>
+</div></div>
+
+<section><div class="wrap">
+<h2>Het systeem</h2>
+<div class="rule"><p style="margin:0 0 6px">De 21 à 99, on dit le nombre <b>à l'envers</b> : <b>1.</b> le petit chiffre (l'unité), <b>2.</b> <b>en</b>, <b>3.</b> la dizaine.</p>
+<button class="say" data-say="negenendertig">39 negen·en·dertig</button><button class="say" data-say="vijfentachtig">85 vijf·en·tachtig</button><button class="say" data-say="achtenzeventig">78 acht·en·zeventig</button></div>
+<div class="rule"><p style="margin:0 0 6px"><b>Spelling !</b> Après <b>twee</b> et <b>drie</b>, on écrit <b>ën</b> avec un tréma : sinon on lirait « eeen » ou « ieen ». Le tréma montre qu'une nouvelle syllabe commence.</p>
+<button class="say" data-say="tweeënveertig">42 twee·ën·veertig</button><button class="say" data-say="drieënzestig">63 drie·ën·zestig</button></div>
+<div class="rule"><p style="margin:0"><b>-tien</b> = 13 à 19, <b>-tig</b> = les dizaines : dertien (13) / dertig (30), veertien (14) / veertig (40). Trois dizaines changent un peu : drie → <b>der</b>tig, vier → <b>veer</b>tig, acht → <b>t</b>achtig. On écrit tout en un seul mot.</p></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Van 0 tot 100</h2>
+<p style="margin-top:-6px;max-width:70ch">Touche un nombre pour l'entendre. <b>Spreekoefening</b> : dis-le d'abord à voix haute, puis vérifie.</p>
+<div class="nbout" id="nbout" aria-live="polite"><span class="small">Touche un nombre.</span></div>
+<div class="nb100" id="nb100"></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>0 – 20 en de tientallen</h2>
+<table class="stack vt nbtab"><thead><tr><th>Écouter</th><th>Nombre</th><th>Mot</th><th>Prononciation</th></tr></thead><tbody id="vocab5"></tbody></table>
+<p class="small">Toutes les listes viennent de ta fiche « De nummers van 0 tot 100 ». La prononciation entre « » est une aide approximative pour un francophone : kh = g guttural, eu = e muet.</p>
+</div></section>
+<div style="height:40px"></div>
+</div>
+
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -512,6 +563,63 @@ const Q4=WE.map(x=>{
   return {k:'weer',c:1,top:'<div class="emo" aria-hidden="true">'+x.e+'</div><p class="q">Hoe is het weer?</p>',a:[x.disp.toLowerCase()],o,say:x.disp,longOpts:1,f:x.f,why:x.why,pr:'« '+x.pr+' »'};
 });
 quiz('L4',Q4,{weer:()=>1});
+/* ================= LEÇON 5 ================= */
+const U=['nul','een','twee','drie','vier','vijf','zes','zeven','acht','negen','tien','elf','twaalf','dertien','veertien','vijftien','zestien','zeventien','achttien','negentien'];
+const UP=['neul','één','twéé','drii','fiir','fèïf','zès','zéé-veun','akht','néé-kheun','tiin','èlf','twaalf','dèr-tiin','féér-tiin','fèïf-tiin','zès-tiin','zéé-veun-tiin','akh-tiin','néé-kheun-tiin'];
+const TN=['','','twintig','dertig','veertig','vijftig','zestig','zeventig','tachtig','negentig'];
+const TP=['','','twin-teukh','dèr-teukh','féér-teukh','fèïf-teukh','zès-teukh','zéé-veun-teukh','takh-teukh','néé-kheun-teukh'];
+const nw=n=>n===100?'honderd':n<20?U[n]:(n%10?U[n%10]+(n%10===2||n%10===3?'ën':'en'):'')+TN[Math.floor(n/10)];
+const np=n=>n===100?'hon-deurt':n<20?UP[n]:(n%10?UP[n%10]+'-eun-':'')+TP[Math.floor(n/10)];
+const parts=n=>n%10===2||n%10===3?U[n%10]+'·ën·'+TN[Math.floor(n/10)]:U[n%10]+'·en·'+TN[Math.floor(n/10)];
+const swapTeen=n=>n>=13&&n<=19?(n-10)*10:(n>=30&&n<=90&&n%10===0?n/10+10:-1);
+const rev=n=>n>=10&&n<100&&n%10&&Math.floor(n/10)!==n%10?(n%10)*10+Math.floor(n/10):-1;
+function note(n){
+  if(n>20&&n<100&&n%10){const u=n%10;return n+' = '+parts(n)+' : d\'abord l\'unité ('+U[u]+'), puis en, puis la dizaine ('+TN[Math.floor(n/10)]+'). '+(u===2||u===3?'Après '+U[u]+', en s\'écrit ën.':'Attention à ne pas entendre '+(rev(n)>0?rev(n):'l\'inverse')+'.')}
+  if(n>=13&&n<=19)return n+' = '+nw(n)+' : -tien pour 13 à 19. Ne pas confondre avec '+nw(swapTeen(n))+' ('+swapTeen(n)+').';
+  if(n>=30&&n<=90&&n%10===0)return n+' = '+nw(n)+' : -tig pour les dizaines. Ne pas confondre avec '+nw(swapTeen(n))+' ('+swapTeen(n)+').'+(n===80?' acht → tachtig, avec un t devant.':n===30?' drie → dertig.':n===40?' vier → veertig.':'');
+  if(n===20)return '20 = twintig, à apprendre tel quel.';
+  if(n===11||n===12)return n+' = '+nw(n)+', à apprendre tel quel.';
+  if(n===18)return '18 = achttien, avec deux t (acht + tien).';
+  return n+' = '+nw(n)+'.';
+}
+function near(n){
+  const c=[rev(n),swapTeen(n),n+10,n-10,n+1,n-1,n+20];
+  const out=[];for(const k of c)if(k>=0&&k<=100&&k!==n&&!out.includes(k))out.push(k);
+  while(out.length<3){const k=Math.floor(Math.random()*101);if(k!==n&&!out.includes(k))out.push(k)}
+  return out.slice(0,3);
+}
+function wrongWords(n){
+  const w=[],u=n%10,t=Math.floor(n/10);
+  if(n>20&&n<100&&u){
+    if(u===2||u===3)w.push(U[u]+'en'+TN[t]);
+    w.push(TN[t]+'en'+U[u]);
+    if(rev(n)>0)w.push(nw(rev(n)));
+  }
+  if(swapTeen(n)>0)w.push(nw(swapTeen(n)));
+  if(n===80)w.push('achttig');if(n===30)w.push('drietig');if(n===40)w.push('viertig');if(n===18)w.push('achtien');
+  for(const k of near(n))w.push(nw(k));
+  return [...new Set(w)].filter(x=>x!==nw(n)).slice(0,3);
+}
+const TRAP=[13,30,14,40,15,50,18,80,19,90,23,32,42,24,38,83,63,36,67,76,89,98,12,20,22,33,72,27];
+const Q5=[];
+for(let n=0;n<=100;n++){
+  const trap=TRAP.includes(n);
+  const why=note(n),pr='« '+np(n)+' »';
+  const ear={k:'ecoute',trap,c:1,top:'<p class="q">Welk nummer hoor je?</p><div class="hear"><button class="say" data-say="'+nw(n)+'">'+ico+' Écouter</button><button class="say" data-sl="'+nw(n)+'">'+ico+' Lentement</button></div>',
+    a:[String(n)],o:[String(n)].concat(near(n).map(String)),say:nw(n),f:'',why,pr};
+  const rd={k:'lis',trap,c:1,top:'<div class="digit">'+n+'</div><p class="q">Hoe schrijf je dit nummer?</p>',a:[nw(n)],o:[nw(n)].concat(wrongWords(n)),say:nw(n),longOpts:1,f:'',why,pr};
+  Q5.push(ear,rd);
+}
+quiz('L5',Q5,{ecoute:x=>x.k==='ecoute'&&Math.random()<.2,lis:x=>x.k==='lis'&&Math.random()<.2,piege:x=>x.trap&&Math.random()<.5});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sl]');if(b)say(b.dataset.sl,1)});
+const g=$('nb100');
+g.innerHTML='<button class="zero" data-n="0">0</button>'+Array.from({length:100},(_,k)=>'<button data-n="'+(k+1)+'">'+(k+1)+'</button>').join('');
+g.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n;
+  g.querySelectorAll('[aria-pressed]').forEach(o=>o.removeAttribute('aria-pressed'));b.setAttribute('aria-pressed','true');
+  $('nbout').innerHTML='<b>'+n+' · '+(n>20&&n<100&&n%10?parts(n):nw(n))+'</b><br><span class="small">« '+np(n)+' »</span> <button class="say" data-sl="'+nw(n)+'">'+ico+' Lentement</button>';
+  say(nw(n))});
+$('vocab5').innerHTML=Array.from({length:21},(_,k)=>k).concat([30,40,50,60,70,80,90,100]).map(n=>'<tr><td><button class="say" data-say="'+nw(n)+'" aria-label="Écouter '+n+'">'+ico+'</button></td><td><b>'+n+'</b></td><td><b>'+nw(n)+'</b></td><td class="small">« '+np(n)+' »</td></tr>').join('');
+
 const extra=[['Hoe is het weer vandaag?',"Quel temps fait-il aujourd'hui ?",'hou iss hèt wéér fan-daakh'],['Het is niet zo koud.','Il ne fait pas si froid.','hèt iss nit zô kaout'],['de wolk','le nuage','deu wolk'],['de bliksem',"l'éclair",'deu blik-seum'],['de donder','le tonnerre','deu don-deur']];
 $('vocab4').innerHTML=WE.map(x=>[x.e+' '+x.disp,x.f,x.pr,x.disp]).concat(extra.map(([a,b,c])=>[a,b,c,a])).map(([d,f,pr,s])=>'<tr><td><button class="say" data-say="'+s+'" aria-label="Écouter">'+ico+'</button></td><td><b>'+d+'</b></td><td>'+f+'</td><td class="small">« '+pr+' »</td></tr>').join('');
 const TH=[[8,'acht','akht'],[20,'twintig','twin-teukh'],[-5,'min vijf','min fèïf'],[-10,'min tien','min tiin'],[46,'zesenveertig','zè-seun-féér-teukh'],[3,'drie','drii'],[26,'zesentwintig','zè-seun-twin-teukh']];
@@ -653,7 +761,8 @@ start(pool());
 const T={L1:['Kort of lang ?','Voyelle courte ou longue : écoute le mot, choisis, puis vérifie avec la coupure en syllabes.'],
 L2:['Ik, jij, hij, zij…','Les pronoms, les verbes zijn, heten, komen, wonen, spreken et hebben, et l\'inversion : jij komt, mais kom jij ?'],
 L3:['Mijn, jouw, zijn…','Les possessifs avec les objets de la classe : het is mijn pen, de pen is van mij.'],
-L4:['Het weer','Le temps qu\'il fait et les degrés : het regent, het is koud, het is min vijf graden.']};
+L4:['Het weer','Le temps qu\'il fait et les degrés : het regent, het is koud, het is min vijf graden.'],
+L5:['De nummers','Les nombres de 0 à 100 : l\'unité d\'abord, puis en, puis la dizaine. 42 = tweeënveertig.']};
 function go(l){
   if(!T[l])l='L2';
   for(const k in T)document.getElementById(k).hidden=k!==l;
