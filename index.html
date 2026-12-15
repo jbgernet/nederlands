@@ -44,7 +44,7 @@ header p{margin:8px 0 0;opacity:.88;max-width:60ch}
 .lessons button[aria-pressed=true]{background:#fff;color:#1f3f8f;font-weight:700}
 </style>
 <header><div class="wrap">
-<nav class="lessons" aria-label="Leçons"><button data-l="L1">1 · Kort of lang</button><button data-l="L2">2 · Pronoms et verbes</button><button data-l="L3">3 · Mijn, jouw, zijn…</button><button data-l="L4">4 · Het weer</button><button data-l="L5">5 · De nummers</button></nav>
+<nav class="lessons" aria-label="Leçons"><button data-l="L1">1 · Kort of lang</button><button data-l="L2">2 · Pronoms et verbes</button><button data-l="L3">3 · Mijn, jouw, zijn…</button><button data-l="L4">4 · Het weer</button><button data-l="L5">5 · De nummers</button><button data-l="L6">6 · Woordvolgorde</button></nav>
 <h1 id="h1">Kort of lang ?</h1>
 <p id="hp"></p>
 <div class="vbox"><label class="chip" for="vsel">Voix <select id="vsel" aria-label="Choisir la voix"><option>Recherche d'une voix néerlandaise…</option></select></label><button class="chip" id="vtest" type="button">Tester</button></div>
@@ -355,6 +355,66 @@ footer{padding:20px 0 40px}
 <div style="height:40px"></div>
 </div>
 
+<div id="L6" hidden>
+<style>
+.rS{--c:#2f9bb0;--st:solid}.rV1{--c:#d23a4b;--st:solid}.rR{--c:#3a5fc8;--st:dashed}.rV2{--c:#d23a4b;--st:dashed}.rC{--c:#b9a23a;--st:solid}
+.chunk{border:0;border-bottom:4px var(--st) var(--c);border-radius:8px 8px 2px 2px;background:var(--soft);padding:8px 12px;font-weight:600;font-size:18px;min-height:0}
+.chunk .rl{display:block;font-size:11px;font-weight:700;color:var(--c);letter-spacing:.04em}
+.poster{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:640px;margin:8px 0 4px}
+.poster>div{border:1px solid var(--line);border-radius:10px;text-align:center;padding:8px 2px 6px;font-weight:700;border-bottom:5px var(--st,solid) var(--c,transparent)}
+.poster .h{grid-column:2/5;background:var(--soft);font-family:Fraunces,Georgia,serif;font-size:22px;border-bottom:1px solid var(--line)}
+.poster .e{border-style:dashed;border-bottom-width:1px;opacity:.6}
+.poster .cj{background:light-dark(#efe9c8,#3a3520);color:var(--mute);font-weight:400;font-size:13px;border-bottom:1px solid var(--line)}
+.ex{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin:6px 0 14px}
+.ex .chunk{font-size:16px;padding:6px 10px;cursor:pointer}
+.line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;min-height:64px;border:2px dashed var(--line);border-radius:14px;padding:10px;margin:6px 0 14px}
+.line .given{font-weight:600;font-size:18px;color:var(--mute)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:52px}
+.tile{border:2px solid var(--blue);color:var(--blue);background:var(--bg);border-radius:12px;padding:8px 14px;font-weight:600;font-size:18px;min-height:0}
+.line .tile{background:var(--soft)}
+.acts button:disabled{opacity:.4;cursor:default}
+.acts{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+</style>
+<div class="wrap qcard"><div class="card">
+<div class="bar">
+<div class="seg" role="group" aria-label="Exercice">
+<button data-s6="hz" aria-pressed="true">S V1</button>
+<button data-s6="inv">Inversion</button>
+<button data-s6="bz">Bijzin</button>
+<button data-s6="all">Tout</button>
+</div>
+</div>
+<div class="prog"><i id="pg6"></i></div>
+<div class="small" id="cnt6"></div>
+<div id="play6"><p class="q">Chargement…</p></div>
+</div></div>
+
+<section><div class="wrap">
+<h2>L'affiche de la classe</h2>
+<p style="margin-top:-6px;max-width:70ch"><b>S</b> = sujet · <b>V1</b> = verbe conjugué · <b>V2</b> = 2e verbe (infinitif) · <b>R</b> = reste (complément : où, quand, quoi…). Les crochets [ ] veulent dire « s'il y en a ».</p>
+<div class="poster">
+<div class="h" style="grid-column:1/-1">HZ</div>
+<div class="rS">S</div><div class="rV1">V1</div><div class="rR">[R]</div><div class="rV2">[V2]</div><div class="e"></div>
+<div class="rR">R</div><div class="rV1">V1</div><div class="rS">S</div><div class="rR">[R]</div><div class="rV2">[V2]</div>
+<div class="h" style="grid-column:1/-1">BZ</div>
+<div class="cj">omdat, dat, als…</div><div class="rS">S</div><div class="rR">[R]</div><div class="rV1">V1</div><div class="rV2">[V2]</div>
+</div>
+<p class="small">Touche un exemple pour l'entendre.</p>
+
+<h3 style="margin:22px 0 4px">HZ = hoofdzin (phrase principale), ordre normal</h3>
+<p style="margin:0;max-width:70ch">Le sujet, puis le verbe conjugué en <b>2e position</b>. Un 2e verbe va <b>tout à la fin</b>.</p>
+<div class="ex" data-ex></div>
+<h3 style="margin:16px 0 4px">HZ avec inversion</h3>
+<p style="margin:0;max-width:70ch">Si la phrase commence par autre chose que le sujet (morgen, vandaag, in Brussel…), le V1 <b>reste 2e</b> et le sujet passe <b>juste après</b>. C'est la même règle que <i>kom jij ?</i> en leçon 2.</p>
+<div class="ex" data-ex></div>
+<h3 style="margin:16px 0 4px">BZ = bijzin (subordonnée)</h3>
+<p style="margin:0;max-width:70ch">La case jaune, c'est le mot de liaison : <b>omdat</b> (parce que), <b>dat</b> (que), <b>als</b> (quand, si). Après lui : le sujet, le reste, et <b>tous les verbes à la fin</b>.</p>
+<div class="ex" data-ex></div>
+<p class="rule" style="margin-top:16px"><b>La règle d'or</b> : dans la phrase principale, le verbe conjugué est toujours 2e. Dans la subordonnée, il part à la fin.</p>
+</div></section>
+<div style="height:40px"></div>
+</div>
+
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -621,6 +681,111 @@ g.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return
   say(nw(n))});
 $('vocab5').innerHTML=Array.from({length:21},(_,k)=>k).concat([30,40,50,60,70,80,90,100]).map(n=>'<tr><td><button class="say" data-say="'+nw(n)+'" aria-label="Écouter '+n+'">'+ico+'</button></td><td><b>'+n+'</b></td><td><b>'+nw(n)+'</b></td><td class="small">« '+np(n)+' »</td></tr>').join('');
 
+/* ================= LEÇON 6 ================= */
+{
+// [phrase en morceaux "rôle:texte", traduction, 1 = phrase du cours, début imposé (nb de morceaux), type]
+const D=[
+['S:Nassiba|V1:komt|R:uit België','Nassiba vient de Belgique.',1,0,'hz'],
+['S:Karim|V1:is|R:student','Karim est étudiant.',1,0,'hz'],
+['S:Paula en Roxana|V1:spreken|R:Spaans','Paula et Roxana parlent espagnol.',1,0,'hz'],
+['S:Veerle|V1:is|R:onze lerares','Veerle est notre professeure.',1,0,'hz'],
+['S:Zij|V1:spreekt|R:goed Nederlands','Elle parle bien néerlandais.',1,0,'hz'],
+['S:Wij|V1:zijn|R:de cursisten van Veerle','Nous sommes les élèves de Veerle.',1,0,'hz'],
+['S:Hij|V1:heeft|R:een fiets','Il a un vélo.',1,0,'hz'],
+['S:De zon|V1:schijnt','Le soleil brille.',1,0,'hz'],
+['S:Het|V1:is|R:min vijf graden','Il fait moins cinq degrés.',1,0,'hz'],
+['S:Ik|V1:ga|R:morgen naar Gent|V2:rijden','Je vais rouler jusqu\'à Gand demain.',0,0,'hz'],
+['S:Het|V1:gaat|R:morgen|V2:regenen','Il va pleuvoir demain.',0,0,'hz'],
+['S:Wij|V1:gaan|R:Nederlands|V2:spreken','Nous allons parler néerlandais.',0,0,'hz'],
+['R:Morgen|V1:ga|S:ik|R:naar Gent|V2:rijden','Demain, je vais rouler jusqu\'à Gand.',0,1,'inv'],
+['R:Vandaag|V1:regent|S:het','Aujourd\'hui, il pleut.',0,1,'inv'],
+['R:In de winter|V1:is|S:het|R:koud','En hiver, il fait froid.',0,1,'inv'],
+['R:Nu|V1:woon|S:ik|R:in Brussel','Maintenant, j\'habite à Bruxelles.',0,1,'inv'],
+['R:Vandaag|V1:is|S:het|R:zesentwintig graden','Aujourd\'hui, il fait vingt-six degrés.',0,1,'inv'],
+['R:In mijn pennenzak|V1:heb|S:ik|R:een gom en een lat','Dans ma trousse, j\'ai une gomme et une latte (règle).',0,1,'inv'],
+['R:Morgen|V1:gaat|S:het|V2:sneeuwen','Demain, il va neiger.',0,1,'inv'],
+['R:In de klas|V1:spreken|S:wij|R:Nederlands','En classe, nous parlons néerlandais.',0,1,'inv'],
+['C:Ik denk dat|S:het|R:morgen|V1:regent','Je pense qu\'il pleut demain.',0,1,'bz'],
+['C:Ik denk dat|S:Veerle|R:onze lerares|V1:is','Je pense que Veerle est notre professeure.',0,1,'bz'],
+['C:Nassiba zegt dat|S:zij|R:uit België|V1:komt','Nassiba dit qu\'elle vient de Belgique.',0,1,'bz'],
+['C:Ik spreek Nederlands, omdat|S:ik|R:in Brussel|V1:woon','Je parle néerlandais parce que j\'habite à Bruxelles.',0,1,'bz'],
+['C:Ik neem een jas, omdat|S:het|R:koud|V1:is','Je prends un manteau parce qu\'il fait froid.',0,1,'bz'],
+['C:Ik ben thuis, als|S:het|V1:regent','Je suis à la maison quand il pleut.',0,1,'bz'],
+['C:Ik denk dat|S:het|R:morgen|V1:gaat|V2:regenen','Je pense qu\'il va pleuvoir demain.',0,1,'bz'],
+['C:Karim zegt dat|S:hij|R:een fiets|V1:heeft','Karim dit qu\'il a un vélo.',0,1,'bz']
+].map(([t,f,c,g,k])=>({ch:t.split('|').map(x=>{const p=x.indexOf(':');return{r:x.slice(0,p),t:x.slice(p+1)}}),f,c,g,k}));
+const RN={S:'S',V1:'V1',R:'R',V2:'V2',C:'BZ'};
+const txt=x=>{const w=x.ch.map(c=>c.t).join(' ');return w[0].toUpperCase()+w.slice(1)+'.'};
+const chip=c=>'<span class="chunk r'+c.r+'"><span class="rl">'+RN[c.r]+'</span>'+c.t+'</span>';
+const pat=a=>a.map(c=>c.r).join(' ');
+function why(x){
+  if(x.k==='hz')return 'Ordre normal : le sujet ('+x.ch[0].t+'), puis le V1 ('+x.ch[1].t+') en 2e position'+(x.ch.some(c=>c.r==='V2')?', et le V2 ('+x.ch.find(c=>c.r==='V2').t+') tout à la fin.':'.');
+  if(x.k==='inv')return 'On commence par '+x.ch[0].t+' : le V1 ('+x.ch[1].t+') reste en 2e position et le sujet ('+x.ch[2].t+') passe juste après.'+(x.ch.some(c=>c.r==='V2')?' Le V2 ('+x.ch.find(c=>c.r==='V2').t+') reste à la fin.':'');
+  const v=x.ch.filter(c=>c.r==='V1'||c.r==='V2').map(c=>c.t).join(' ');
+  const cj=x.ch[0].t.split(/[ ,]+/).pop();
+  return 'Après '+cj+', c\'est une bijzin : le sujet ('+x.ch[1].t+') vient juste après, et le verbe ('+v+') part à la fin.';
+}
+// une autre réponse juste ? (ex. inversion au lieu de l'ordre normal)
+function alsoOk(x,a){
+  const p=pat(a);
+  if(x.k==='bz')return /^C S( R)* V1( V2)?$/.test(p)&&a.filter(c=>c.r==='R').length<2;
+  return /^(S V1|R V1 S)( R)?( V2)?$/.test(p);
+}
+const $=id=>document.getElementById(id);
+const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
+const say=(t,s)=>window.nlSay&&window.nlSay(t,s);
+let set='hz',deck=[],i=0,ok=0,bad=[],placed=[],pool=[],done=false;
+const pick=()=>D.filter(x=>set==='all'||x.k===set);
+function start(l){deck=shuf(l);if(set==='all')deck=deck.slice(0,12);i=0;ok=0;bad=[];show()}
+function show(){
+  const n=deck.length;$('pg6').style.width=(i/n*100)+'%';
+  if(i>=n){$('cnt6').textContent='Série terminée';
+    $('play6').innerHTML='<div class="word">'+ok+' / '+n+'</div><p class="fr">'+(bad.length?'À revoir : '+bad.map(txt).join(' · '):'Sans faute. Goed gedaan !')+'</p><div class="listen">'+(bad.length?'<button class="next" data-a="rv">Revoir mes erreurs</button>':'')+'<button data-a="again">Nouvelle série</button></div>';return}
+  const x=deck[i];done=false;
+  placed=x.ch.slice(0,x.g);let rest=x.ch.slice(x.g);pool=shuf(rest);
+  while(rest.length>1&&pool.every((c,k)=>c===rest[k]))pool=shuf(rest);
+  $('cnt6').textContent=(i+1)+' sur '+n+' · '+ok+' bonne'+(ok>1?'s':'')+' réponse'+(ok>1?'s':'');
+  draw();
+}
+function draw(){
+  const x=deck[i];
+  $('play6').innerHTML='<p class="fr" style="margin-top:16px">'+x.f+'</p>'+(x.c?'':'<p class="small src" style="text-align:center;margin:-6px 0 8px">phrase d\'entraînement, pas du cours</p>')+
+  '<p class="q" style="margin:0 0 6px">Remets les morceaux dans l\'ordre :</p>'+
+  '<div class="line">'+placed.map((c,k)=>k<x.g?'<span class="given">'+c.t+'</span>':'<button class="tile" data-back="'+k+'">'+c.t+'</button>').join('')+(placed.length===x.g?'<span class="small">touche les morceaux ci-dessous</span>':'')+'</div>'+
+  '<div class="pool">'+pool.map((c,k)=>'<button class="tile" data-take="'+k+'">'+c.t+'</button>').join('')+'</div>'+
+  '<div class="acts"><button data-a="clr">Effacer</button><button class="next" data-a="chk"'+(pool.length?' disabled':'')+'>Vérifier</button></div><div class="fbq" hidden></div>';
+}
+function check(){
+  const x=deck[i];done=true;
+  const exact=placed.every((c,k)=>c===x.ch[k]);const alt=!exact&&alsoOk(x,placed);const good=exact||alt;
+  if(good)ok++;else bad.push(x);
+  const fb=$('play6').querySelector('.fbq');
+  $('play6').querySelector('.line').innerHTML=placed.map(chip).join('');
+  $('play6').querySelector('.pool').remove();$('play6').querySelector('.acts').remove();
+  fb.hidden=false;
+  fb.innerHTML='<p style="margin:0 0 8px"><b class="'+(good?'ok':'ko')+'">'+(good?'Juist !':'Fout.')+'</b> '+
+   (alt?'Ton ordre est correct aussi. La phrase prévue : <b>'+txt(x)+'</b> ':'')+(good?'':'La bonne phrase : <b>'+txt(x)+'</b>')+'</p>'+
+   (good&&!alt?'':'<div class="ex" style="justify-content:center">'+x.ch.map(chip).join('')+'</div>')+
+   '<p class="small" style="margin:0 0 12px">'+why(x)+'</p>'+
+   '<div class="listen" style="justify-content:flex-start"><button class="say" data-a="ls">Écouter</button><button class="say" data-a="sl">Lentement</button><button class="next" data-a="nx">'+(i+1<deck.length?'Suivant':'Voir le score')+'</button></div>';
+  say(txt(x));fb.querySelector('[data-a=nx]').focus({preventScroll:true});
+}
+$('play6').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const x=deck[i];
+  if(b.dataset.take!=null&&!done){placed.push(pool.splice(+b.dataset.take,1)[0]);draw()}
+  else if(b.dataset.back!=null&&!done){pool.push(placed.splice(+b.dataset.back,1)[0]);draw()}
+  else{const a=b.dataset.a;
+    if(a==='clr'){pool=pool.concat(placed.splice(x.g));draw()}
+    else if(a==='chk')check();else if(a==='ls')say(txt(x));else if(a==='sl')say(txt(x),1);
+    else if(a==='nx'){i++;show()}else if(a==='rv')start(bad.slice());else if(a==='again')start(pick());}
+});
+document.querySelectorAll('[data-s6]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-s6]').forEach(o=>o.setAttribute('aria-pressed',o===b));set=b.dataset.s6;start(pick())}));
+const EX=[[D[0],D[9]],[D[12],D[13]],[D[20],D[23]]];
+document.querySelectorAll('#L6 [data-ex]').forEach((el,k)=>{el.innerHTML=EX[k].map(x=>'<div class="ex" data-say="'+txt(x)+'" style="margin:0 14px 0 0" title="Écouter">'+x.ch.map(chip).join('')+'</div>').join('')});
+start(pick());
+}
+
 const extra=[['Hoe is het weer vandaag?',"Quel temps fait-il aujourd'hui ?",'hou iss hèt wéér fan-daakh'],['Het is niet zo koud.','Il ne fait pas si froid.','hèt iss nit zô kaout'],['de wolk','le nuage','deu wolk'],['de bliksem',"l'éclair",'deu blik-seum'],['de donder','le tonnerre','deu don-deur']];
 $('vocab4').innerHTML=WE.map(x=>[x.e+' '+x.disp,x.f,x.pr,x.disp]).concat(extra.map(([a,b,c])=>[a,b,c,a])).map(([d,f,pr,s])=>'<tr><td><button class="say" data-say="'+s+'" aria-label="Écouter">'+ico+'</button></td><td><b>'+d+'</b></td><td>'+f+'</td><td class="small">« '+pr+' »</td></tr>').join('');
 const TH=[[8,'acht','akht'],[20,'twintig','twin-teukh'],[-5,'min vijf','min fèïf'],[-10,'min tien','min tiin'],[46,'zesenveertig','zè-seun-féér-teukh'],[3,'drie','drii'],[26,'zesentwintig','zè-seun-twin-teukh']];
@@ -766,7 +931,8 @@ const T={L1:['Kort of lang ?','Voyelle courte ou longue : écoute le mot, choisi
 L2:['Ik, jij, hij, zij…','Les pronoms, les verbes zijn, heten, komen, wonen, spreken et hebben, et l\'inversion : jij komt, mais kom jij ?'],
 L3:['Mijn, jouw, zijn…','Les possessifs avec les objets de la classe : het is mijn pen, de pen is van mij.'],
 L4:['Het weer','Le temps qu\'il fait et les degrés : het regent, het is koud, het is min vijf graden.'],
-L5:['De nummers','Les nombres de 0 à 100 : l\'unité d\'abord, puis en, puis la dizaine. 42 = tweeënveertig.']};
+L5:['De nummers','Les nombres de 0 à 100 : l\'unité d\'abord, puis en, puis la dizaine. 42 = tweeënveertig.'],
+L6:['Woordvolgorde','L\'ordre des mots de l\'affiche : le verbe conjugué toujours 2e dans la hoofdzin, à la fin dans la bijzin.']};
 function go(l){
   if(!T[l])l='L2';
   for(const k in T)document.getElementById(k).hidden=k!==l;
