@@ -49,6 +49,7 @@ header p{margin:8px 0 0;opacity:.88;max-width:60ch}
 <p id="hp"></p>
 <div class="vbox"><label class="chip" for="vsel">Voix <select id="vsel" aria-label="Choisir la voix"><option>Recherche d'une voix néerlandaise…</option></select></label><button class="chip" id="vtest" type="button">Tester</button></div>
 <p class="small vhint" id="vstat"></p>
+<details class="small vhint" id="vdiag"><summary>Voix détectées sur cet appareil</summary><ul id="vdiagl" style="margin:6px 0 0;padding-left:18px"></ul></details>
 <style>.vbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#vsel{font:inherit;color:inherit;background:transparent;border:0;max-width:62vw;padding:0 2px}#vsel option{color:#13213b}#vtest{cursor:pointer;border:0;color:inherit;font:inherit}.vhint{color:inherit;opacity:.85;margin:8px 0 0}</style>
 </div></header>
 <div id="L1">
@@ -685,9 +686,12 @@ function pick(){
   hint(vs);
 }
 function hint(vs){const best=Math.max(...vs.map(vq));
-  $('vstat').textContent=best<2?'Pour une voix plus naturelle sur iPhone : Réglages › Accessibilité › Contenu énoncé › Voix › Néerlandais, puis télécharge une voix « Améliorée » ou « Premium » et rouvre l\'app.':''}
+  $('vstat').textContent=best<2?'Pour une voix plus naturelle sur iPhone : Réglages › Accessibilité › Contenu énoncé › Voix › Néerlandais, puis télécharge une voix « Améliorée » (Safari ne montre souvent pas les voix Premium aux sites web), puis redémarre l\'iPhone et rouvre l\'app.':''}
 $('vtest').onclick=()=>say('Goedemorgen! Hoe gaat het met jou?');
-if(ss){pick();ss.addEventListener('voiceschanged',pick);setTimeout(pick,1500)}else pick();
+if(ss){pick();ss.addEventListener('voiceschanged',pick);[300,1000,2500,5000].forEach(t=>setTimeout(pick,t));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pick()});addEventListener('pageshow',pick)}else pick();
+$('vdiag').addEventListener('toggle',()=>{if(!$('vdiag').open||!ss)return;const a=ss.getVoices(),n=a.filter(v=>/^nl/i.test(v.lang));
+  $('vdiagl').innerHTML='<li>'+a.length+' voix au total, dont '+n.length+' en néerlandais</li>'+n.map(v=>'<li>'+v.name+' · '+v.lang+' · '+qn[vq(v)]+'<br><span style="opacity:.7">'+v.voiceURI+'</span></li>').join('')});
 window.nlSay=(t,s)=>say(t,s);
 function say(t,slow){if(!ss)return;try{ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='nl-NL';if(V)u.voice=V;u.rate=slow?.5:.9;ss.speak(u)}catch(e){}}
 
