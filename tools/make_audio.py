@@ -13,6 +13,7 @@ import base64, json, os, sys, urllib.request, urllib.error
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUDIO = os.path.join(ROOT, 'audio')
 VOICE = os.environ.get('NL_TTS_VOICE', 'nl-NL-Chirp3-HD-Charon')
+MIN_BYTES = 2000
 API = 'https://texttospeech.googleapis.com/v1/'
 
 
@@ -51,19 +52,27 @@ def main():
             sys.exit('Collision FNV : %r / %r' % (ids[i], t))
         ids[i] = t
     os.makedirs(AUDIO, exist_ok=True)
-    have = {f[:-4] for f in os.listdir(AUDIO) if f.endswith('.mp3')}
+    # Un mp3 de moins de 2 Ko est un enregistrement raté (Chirp 3 rend parfois du silence
+    # pour un mot très court) : on le refait.
+    have = {f[:-4] for f in os.listdir(AUDIO) if f.endswith('.mp3') and os.path.getsize(os.path.join(AUDIO, f)) >= MIN_BYTES}
     todo = [i for i in ids if i not in have]
     print('%d textes, %d à générer (%d caractères), voix %s' % (len(ids), len(todo), sum(len(ids[i]) for i in todo), VOICE))
     for n, i in enumerate(todo, 1):
-        r = call('text:synthesize', {
-            'input': {'text': ids[i]},
-            'voice': {'languageCode': 'nl-NL', 'name': VOICE},
-            'audioConfig': {'audioEncoding': 'MP3', 'sampleRateHertz': 24000},
-        })
-        open(os.path.join(AUDIO, i + '.mp3'), 'wb').write(base64.b64decode(r['audioContent']))
+        for essai in range(8):
+            r = call('text:synthesize', {
+                'input': {'text': ids[i]},
+                'voice': {'languageCode': 'nl-NL', 'name': VOICE},
+                'audioConfig': {'audioEncoding': 'MP3', 'sampleRateHertz': 24000},
+            })
+            mp3 = base64.b64decode(r['audioContent'])
+            if len(mp3) >= MIN_BYTES:
+                break
+        else:
+            print('Attention : enregistrement suspect (trop court) pour %r' % ids[i])
+        open(os.path.join(AUDIO, i + '.mp3'), 'wb').write(mp3)
         if n % 25 == 0:
             print(n, '/', len(todo))
-    for i in have - set(ids):
+    for i in {f[:-4] for f in os.listdir(AUDIO) if f.endswith('.mp3')} - set(ids):
         os.remove(os.path.join(AUDIO, i + '.mp3'))
     with open(os.path.join(AUDIO, 'list.js'), 'w') as f:
         f.write('// Généré par tools/make_audio.py : enregistrements disponibles (voix %s).\n' % VOICE)
