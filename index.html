@@ -467,6 +467,8 @@ footer{padding:20px 0 40px}
 <div style="height:40px"></div>
 </div>
 
+<script>window.NLT=new Set();</script>
+<script src="audio/list.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -482,6 +484,7 @@ function quiz(L,items,sets){
   const q=s=>document.querySelector('[data-'+s+'="'+L+'"]');
   const play=q('play'),pg=q('pg'),cnt=q('cnt'),hf=q('hidefr');
   let set=Object.keys(sets)[0],deck=[],i=0,ok=0,bad=[],done=false;
+  items.forEach(x=>{if(x.s)x.a.forEach(a=>NLT.add(fill(x.s,a)));else NLT.add(x.say||x.a[0])});
   const start=l=>{deck=shuf(l);i=0;ok=0;bad=[];show()};
   const pool=()=>items.filter(sets[set]);
   function show(){
@@ -682,6 +685,7 @@ const UP=['neul','één','twéé','drii','fiir','fèïf','zès','zéé-veun','ak
 const TN=['','','twintig','dertig','veertig','vijftig','zestig','zeventig','tachtig','negentig'];
 const TP=['','','twin-teukh','dèr-teukh','féér-teukh','fèïf-teukh','zès-teukh','zéé-veun-teukh','takh-teukh','néé-kheun-teukh'];
 const nw=n=>n===100?'honderd':n<20?U[n]:(n%10?U[n%10]+(n%10===2||n%10===3?'ën':'en'):'')+TN[Math.floor(n/10)];
+for(let n=0;n<=100;n++)NLT.add(nw(n));
 const np=n=>n===100?'hon-deurt':n<20?UP[n]:(n%10?UP[n%10]+'-eun-':'')+TP[Math.floor(n/10)];
 const parts=n=>n%10===2||n%10===3?U[n%10]+'·ën·'+TN[Math.floor(n/10)]:U[n%10]+'·en·'+TN[Math.floor(n/10)];
 const swapTeen=n=>n>=13&&n<=19?(n-10)*10:(n>=30&&n<=90&&n%10===0?n/10+10:-1);
@@ -768,6 +772,7 @@ const D=[
 ].map(([t,f,c,g,k])=>({ch:t.split('|').map(x=>{const p=x.indexOf(':');return{r:x.slice(0,p),t:x.slice(p+1)}}),f,c,g,k}));
 const RN={S:'S',V1:'V1',R:'R',V2:'V2',C:'BZ'};
 const txt=x=>{const w=x.ch.map(c=>c.t).join(' ');return w[0].toUpperCase()+w.slice(1)+'.'};
+D.forEach(x=>NLT.add(txt(x)));
 const chip=c=>'<span class="chunk r'+c.r+'"><span class="rl">'+RN[c.r]+'</span>'+c.t+'</span>';
 const pat=a=>a.map(c=>c.r).join(' ');
 function why(x){
@@ -934,7 +939,10 @@ function vq(v){const t=(v.name+' '+v.voiceURI).toLowerCase();
   if(/eloquence|novelty|speech\.synthesis|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|bahh|bells|boing|bubbles|cellos|wobble|jester|organ|superstar|trinoids|whisper|zarvox|albert|bad news|good news/.test(t))return 0;return 1}
 const vl=v=>v.lang.replace('_','-').toLowerCase();
 const qn=['fantaisie','standard','améliorée','premium'];
-let SYS=false,vkey=null;
+let SYS=false,REC=false,vkey=null;
+const AUD=window.NL_AUDIO||new Set(),AU=new Audio();AU.preload='auto';
+// Identifiant d'un enregistrement : FNV-1a 32 bits du texte (même calcul dans tools/make_audio.py).
+const fnv=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
 // Sur iPhone, Safari ne donne au web que les voix intégrées (super-compact) : les voix téléchargées
 // (Améliorée, Premium) n'apparaissent pas dans getVoices(). Option « Réglage de l'iPhone » : on ne fixe
 // pas u.voice, seulement u.lang, pour laisser iOS prendre la voix néerlandaise choisie dans Contenu énoncé.
@@ -943,21 +951,22 @@ function pick(){
   if(!ss){sel.innerHTML='<option>Synthèse vocale indisponible</option>';return}
   const vs=ss.getVoices().filter(v=>/^nl/i.test(v.lang));
   vs.sort((x,y)=>(vl(y)==='nl-nl')-(vl(x)==='nl-nl')||vq(y)-vq(x)||x.name.localeCompare(y.name));
-  let saved='';try{saved=localStorage.getItem('nl-voice')||''}catch(e){}
+  let saved='';try{if(AUD.size&&!localStorage.getItem('nl-rec1')){localStorage.setItem('nl-rec1','1');localStorage.setItem('nl-voice','rec')}saved=localStorage.getItem('nl-voice')||''}catch(e){}
+  if(!saved&&AUD.size)saved='rec';
   const k=vs.map(v=>v.voiceURI).join('|');
   // Ne pas reconstruire le menu si la liste n'a pas changé (sinon iOS peut annuler un choix en cours).
   if(k===vkey&&sel.options.length)return;vkey=k;
-  SYS=saved==='sys'||!vs.length;
-  V=SYS?null:(vs.find(v=>v.voiceURI===saved)||vs.find(v=>v.name===saved)||vs[0]);
-  sel.innerHTML='<option value="sys"'+(SYS?' selected':'')+'>Réglage de l\'iPhone (Contenu énoncé)</option>'+
-    vs.map((v,i)=>'<option value="'+i+'"'+(v===V?' selected':'')+'>'+v.name.replace(/\s*\(.*\)$/,'')+' · '+v.lang.replace('_','-')+' · '+qn[vq(v)]+'</option>').join('');
-  sel.onchange=()=>{SYS=sel.value==='sys';V=SYS?null:vs[+sel.value];
-    try{localStorage.setItem('nl-voice',SYS?'sys':V.voiceURI)}catch(e){}hint(vs);
-    say(SYS?'Hallo, dit is de stem uit de instellingen.':'Hallo, ik ben '+V.name.replace(/\s*\(.*\)$/,'')+'.')};
+  REC=saved==='rec'&&AUD.size>0;SYS=saved==='sys'||!vs.length;
+  V=SYS||REC?null:(vs.find(v=>v.voiceURI===saved)||vs.find(v=>v.name===saved)||vs[0]);
+  sel.innerHTML=(AUD.size?'<option value="rec"'+(REC?' selected':'')+'>Voix enregistrée (Google, Pays-Bas)</option>':'')+'<option value="sys"'+(SYS&&!REC?' selected':'')+'>Réglage de l\'iPhone (Contenu énoncé)</option>'+
+    vs.map((v,i)=>'<option value="'+i+'"'+(v===V&&!REC&&!SYS?' selected':'')+'>'+v.name.replace(/\s*\(.*\)$/,'')+' · '+v.lang.replace('_','-')+' · '+qn[vq(v)]+'</option>').join('');
+  sel.onchange=()=>{REC=sel.value==='rec';SYS=sel.value==='sys';V=SYS||REC?null:vs[+sel.value];
+    try{localStorage.setItem('nl-voice',REC?'rec':SYS?'sys':V.voiceURI)}catch(e){}hint(vs);
+    say(REC?'Goedemorgen! Hoe gaat het met jou?':SYS?'Hallo, dit is de stem uit de instellingen.':'Hallo, ik ben '+V.name.replace(/\s*\(.*\)$/,'')+'.')};
   hint(vs);
 }
 function hint(vs){const best=vs.length?Math.max(...vs.map(vq)):0;
-  $('vstat').textContent=SYS?'L\'app laisse l\'iPhone choisir la voix néerlandaise de Réglages › Accessibilité › Contenu énoncé › Voix › Néerlandais. Choisis-y Xander (Premium), puis touche Tester.':
+  $('vstat').textContent=REC?'Voix enregistrée : la même partout, sans réglage. Ce qui n\'a pas encore d\'enregistrement est lu par la voix de l\'appareil.':SYS?'L\'app laisse l\'iPhone choisir la voix néerlandaise de Réglages › Accessibilité › Contenu énoncé › Voix › Néerlandais. Choisis-y Xander (Premium), puis touche Tester.':
     best<2?'Safari ne montre aux sites web que les voix intégrées, pas celles que tu télécharges (Améliorée, Premium). Pour essayer quand même ta voix téléchargée, choisis « Réglage de l\'iPhone » dans le menu.':''}
 let RATE=.75;try{RATE=+(localStorage.getItem('nl-rate')||.75)}catch(e){}
 $('vrate').value=String(RATE).replace(/^0/,'');if(!$('vrate').value)$('vrate').value='.75',RATE=.75;
@@ -968,12 +977,25 @@ if(ss){pick();ss.addEventListener('voiceschanged',pick);[300,1000,2500,5000].for
 $('vdiag').addEventListener('toggle',()=>{if(!$('vdiag').open||!ss)return;const a=ss.getVoices(),n=a.filter(v=>/^nl/i.test(v.lang));
   $('vdiagl').innerHTML='<li>'+a.length+' voix au total, dont '+n.length+' en néerlandais</li>'+n.map(v=>'<li>'+v.name+' · '+v.lang+' · '+qn[vq(v)]+'<br><span style="opacity:.7">'+v.voiceURI+'</span></li>').join('')});
 window.nlSay=(t,s)=>say(t,s);
-function say(t,slow){if(!ss)return;try{ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=V?V.lang.replace('_','-'):'nl-NL';if(V&&!SYS)u.voice=V;u.rate=slow?Math.min(.5,RATE*.7):RATE;ss.speak(u)}catch(e){}}
+// Lecture d'un enregistrement : on va chercher le fichier (le service worker le garde hors connexion),
+// puis on le joue depuis la mémoire. Un court silence joué tout de suite garde l'autorisation de son sur iPhone.
+const SIL='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAABgAAAykAWlpaWlpaWlpaWlpaWlpaWnt7e3t7e3t7e3t7e3t7e3t7nJycnJycnJycnJycnJycnL29vb29vb29vb29vb29vb293t7e3t7e3t7e3t7e3t7e3t7/////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCowAAAAAAAAMpso+sIAAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',BL={};let tok=0;
+function playUrl(u,r){AU.src=u;AU.defaultPlaybackRate=r;AU.playbackRate=r;return AU.play()}
+function say(t,slow){const id=fnv(String(t).trim());
+  if(REC&&AUD.has(id)){const r=slow?.7:RATE+.15,my=++tok;try{ss&&ss.cancel();AU.pause()}catch(e){}
+    if(BL[id]){playUrl(BL[id],r).catch(()=>speak(t,slow));return}
+    playUrl(SIL,1).catch(()=>{});
+    fetch('audio/'+id+'.mp3').then(x=>{if(!x.ok)throw 0;return x.blob()}).then(b=>{BL[id]=URL.createObjectURL(b);if(my===tok)return playUrl(BL[id],r)})
+      .catch(()=>{if(my===tok)speak(t,slow)});
+    return}
+  tok++;speak(t,slow)}
+function speak(t,slow){try{AU.pause()}catch(e){}if(!ss)return;try{ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=V?V.lang.replace('_','-'):'nl-NL';if(V&&!SYS)u.voice=V;u.rate=slow?Math.min(.5,RATE*.7):RATE;ss.speak(u)}catch(e){}}
 
 function split(x,mark){return x.s.map((syl,n)=>{if(!mark||n!==x.t)return syl;const p=syl.indexOf(x.v);return syl.slice(0,p)+'<span class="v">'+x.v+'</span>'+syl.slice(p+x.v.length)}).join('<span class="dot">·</span>')}
 const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
 
 let set='cours',deck=[],i=0,ok=0,bad=[],answered=false;
+W.forEach(x=>NLT.add(x.w));
 const pool=()=>W.filter(x=>set==='tout'||(set==='cours'?x.c:!x.c));
 function start(list){deck=shuf(list);i=0;ok=0;bad=[];show()}
 
