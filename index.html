@@ -1050,11 +1050,20 @@ function go(l){
   document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
   document.getElementById('h1').textContent=T[l][0];document.getElementById('hp').textContent=T[l][1];
   try{localStorage.setItem('nl-lesson',l)}catch(e){}
+  CUR=l;mark(0);
   window.speechSynthesis&&speechSynthesis.cancel();
 }
+// La leçon et la position sont aussi gardées dans l'adresse (#l=L3&y=1200) : si iOS recharge la page
+// (ça arrive avec les grosses voix Premium), on revient au même endroit au lieu du début.
+let CUR='L2',mt=0;
+function mark(y){try{history.replaceState(null,'','#l='+CUR+'&y='+Math.round(y))}catch(e){}}
+addEventListener('scroll',()=>{clearTimeout(mt);mt=setTimeout(()=>mark(scrollY),250)},{passive:true});
 document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.l);scrollTo(0,0)}));
+const hm=/l=(L\d+)(?:&y=(\d+))?/.exec(location.hash);
 let s='L2';try{s=localStorage.getItem('nl-lesson')||'L2'}catch(e){}
+if(hm&&T[hm[1]])s=hm[1];
 go(s);
+if(hm&&+hm[2]){const y=+hm[2];mark(y);requestAnimationFrame(()=>scrollTo(0,y));addEventListener('load',()=>scrollTo(0,y))}
 }
 </script>
 <script>
