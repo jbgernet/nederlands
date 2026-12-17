@@ -44,7 +44,7 @@ header p{margin:8px 0 0;opacity:.88;max-width:60ch}
 .lessons button[aria-pressed=true]{background:#fff;color:#1f3f8f;font-weight:700}
 </style>
 <header><div class="wrap">
-<nav class="lessons" aria-label="Leçons"><button data-l="L1">1 · Kort of lang</button><button data-l="L2">2 · Pronoms et verbes</button><button data-l="L3">3 · Mijn, jouw, zijn…</button><button data-l="L4">4 · Het weer</button><button data-l="L5">5 · De nummers</button><button data-l="L6">6 · Woordvolgorde</button></nav>
+<nav class="lessons" aria-label="Leçons"><button data-l="L1">1 · Kort of lang</button><button data-l="L2">2 · Pronoms et verbes</button><button data-l="L3">3 · Mijn, jouw, zijn…</button><button data-l="L4">4 · Het weer</button><button data-l="L5">5 · De nummers</button><button data-l="L6">6 · Woordvolgorde</button><button data-l="L7">7 · Het presens</button></nav>
 <h1 id="h1">Kort of lang ?</h1>
 <p id="hp"></p>
 <div class="vbox"><label class="chip" for="vsel">Voix <select id="vsel" aria-label="Choisir la voix"><option>Recherche d'une voix néerlandaise…</option></select></label><button class="chip" id="vtest" type="button">Tester</button></div>
@@ -415,6 +415,58 @@ footer{padding:20px 0 40px}
 <div style="height:40px"></div>
 </div>
 
+<!-- ============ LEÇON 7 : het presens ============ -->
+<div id="L7" hidden>
+<style>
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.cols3>div{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start}
+.cols3 h3{margin:0;font-size:17px}
+.cols3 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:99px;background:var(--blue);color:var(--bg);font-weight:700;margin-right:6px}
+.cols3 .arr{font-family:Fraunces,Georgia,serif;font-size:21px}
+.cols3 .arr s{color:var(--bad)}
+.cols3 p{margin:0;font-size:15px}
+.cols3 .say{justify-self:start}
+</style>
+<div class="wrap qcard"><div class="card">
+<div class="bar">
+<div class="seg" role="group" aria-label="Exercice">
+<button data-q="L7" data-set="kol" aria-pressed="true">Quelle colonne ?</button><button data-q="L7" data-set="ik" aria-pressed="false">Forme ik</button><button data-q="L7" data-set="vv" aria-pressed="false">Conjuguer</button><button data-q="L7" data-set="inv" aria-pressed="false">Inversion</button>
+</div>
+<label class="tg"><input type="checkbox" data-hidefr="L7"> Cacher la traduction</label>
+</div>
+<div class="prog"><i data-pg="L7"></i></div>
+<div class="small" data-cnt="L7"></div>
+<div data-play="L7"><p class="q">Chargement…</p></div>
+</div></div>
+
+<section><div class="wrap">
+<h2>Eerst een beetje theorie…</h2>
+<p style="margin-top:-6px;max-width:70ch">La forme <b>ik</b> = l'infinitif moins <i>-en</i>. Mais on <b>écoute</b> l'infinitif d'abord (ik hoor 👂) : ce qu'il y a au milieu décide de l'orthographe.</p>
+<div class="cols3">
+<div><h3><span class="n">1</span>2 consonnes différentes au milieu</h3>
+<div class="arr">fiet|sen → fiets</div>
+<p>On enlève <i>-en</i>, c'est tout.</p>
+<button class="say" data-say="fietsen. ik fiets">Écouter</button></div>
+<div><h3><span class="n">2</span>1 consonne (doublée) + voyelle courte</h3>
+<div class="arr">was|sen → <s>wass</s> → was</div>
+<p><b>Jamais 2 consonnes identiques à la fin d'un mot</b>. Voyelle courte : on l'écrit 1 fois.</p>
+<button class="say" data-say="wassen. ik was">Écouter</button></div>
+<div><h3><span class="n">3</span>1 consonne + voyelle longue</h3>
+<div class="arr">ko|ken → <s>kok</s> → kook</div>
+<p><i>kok</i> se lirait court (1 syllabe, 1 voyelle = court). Mais la voyelle de <i>koken</i> est longue : on l'écrit <b>2 fois</b>.</p>
+<button class="say" data-say="koken. ik kook">Écouter</button></div>
+</div>
+<p class="small">C'est la règle de la leçon 1 (kort of lang) appliquée aux verbes. Puis, comme en leçon 2 : <b>jij / u / hij / zij</b> + t, inversion <b>sans t</b> (fiets jij ?), et le <b>pluriel = l'infinitif</b> (wij, jullie, zij fietsen).</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Les verbes de la fiche</h2>
+<p style="margin-top:-6px;max-width:70ch">Les 3 exemples, puis les 10 verbes de l'exercice, rangés par colonne. Touche une forme pour l'entendre.</p>
+<div class="verbs" id="verbs7"></div>
+</div></section>
+<div style="height:40px"></div>
+</div>
+
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -456,7 +508,7 @@ function quiz(L,items,sets){
     play.querySelector('[data-fr]').textContent=x.f;
     x.full=x.s?fill(x.s,shown):(x.say||x.a[0]);
     const fb=play.querySelector('.fbq');fb.hidden=false;
-    fb.innerHTML='<p style="margin:0 0 6px"><b class="'+(good?'ok':'ko')+'">'+(good?'Juist !':'Fout.')+'</b> '+(good?'':'La bonne réponse est <b>'+(x.say||x.a[0])+'</b>. ')+x.why+'</p>'+
+    fb.innerHTML='<p style="margin:0 0 6px"><b class="'+(good?'ok':'ko')+'">'+(good?'Juist !':'Fout.')+'</b> '+(good?'':'La bonne réponse est <b>'+(x.ans||x.say||x.a[0])+'</b>. ')+x.why+'</p>'+
       (x.pr?'<p class="small" style="margin:0 0 12px">Prononciation : '+x.pr+'</p>':'')+
       '<div class="listen" style="justify-content:flex-start"><button class="say" data-act="ls">'+ico+' Écouter</button><button class="say" data-act="sl">'+ico+' Lentement</button><button class="next" data-act="nx">'+(i+1<deck.length?'Suivant':'Voir le score')+'</button></div>';
     say(x.full);
@@ -792,6 +844,51 @@ const TH=[[8,'acht','akht'],[20,'twintig','twin-teukh'],[-5,'min vijf','min fè�
 $('thermo').innerHTML=TH.map(([n,w,pr])=>'<button data-th="Het is '+w+' graden."><span class="deg">'+n+'°</span><span class="ans small"></span></button>').join('');
 $('thermo').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;const i=[...b.parentNode.children].indexOf(b),t=TH[i];
   b.querySelector('.ans').innerHTML='<b>'+b.dataset.th+'</b><br>« hèt iss '+t[2]+' khraa-deu »';say(b.dataset.th)});
+/* ================= LEÇON 7 : het presens ================= */
+{
+// [infinitif, français, colonne, radical, coupure, pron. infinitif, pron. ik, pron. +t, 1 = fiche du cours, distracteur d'orthographe, note]
+const PV=[
+['fietsen','faire du vélo',1,'fiets','fiet|sen','fiit-seu','fiits','fiitst',1,'',"Deux consonnes différentes (t, s) : on enlève -en. Le t de jij fietst s'entend à peine, mais il s'écrit."],
+['wassen','laver',2,'was','was|sen','wa-sseu','wass','wast',1,'wass',"ss au milieu, a court. wass est interdit : jamais deux consonnes identiques à la fin. jij wast (un seul s)."],
+['koken','cuisiner',3,'kook','ko|ken','kôô-keu','kôôk','kôôkt',1,'kok',"o long dans ko|ken. kok se lirait court : on double, kook."],
+['werken','travailler',1,'werk','wer|ken','wèr-keu','wèrk','wèrkt',1,'',"r et k : deux consonnes différentes. On enlève -en : werk."],
+['drinken','boire',1,'drink','drin|ken','drin-keu','drink','drinkt',1,'',"n et k : deux consonnes différentes, donc colonne 1. Le i est court, mais ça ne change rien ici : il n'y a rien à doubler ni à simplifier."],
+['brengen','apporter, amener',1,'breng','bren|gen','brè-ngeu','brèng','brèngt',1,'',"n et g : deux lettres différentes. ng se dit comme dans « parking », sans g guttural."],
+['vertrekken','partir',2,'vertrek','ver|trek|ken','feur-trè-keu','feur-trèk','feur-trèkt',1,'vertrekk',"kk au milieu, e court : un seul k à la fin, vertrek. Le v initial tire vers le f."],
+['beginnen','commencer',2,'begin','be|gin|nen','beu-khi-neu','beu-khinn','beu-khint',1,'beginn',"nn au milieu, i court : un seul n à la fin, begin. g guttural : « beu-khinn »."],
+['eten','manger',3,'eet','e|ten','éé-teu','éét','éét',1,'et',"e long : eet. Le radical finit déjà par t, donc pas de t en plus : jij eet, hij eet (comme heet en leçon 2)."],
+['halen','aller chercher',3,'haal','ha|len','haa-leu','haal','haalt',1,'hal',"a long : haal. Inversion : haal jij ? (pas « had » : had, c'est le passé de hebben)."],
+['wonen','habiter',3,'woon','wo|nen','wôô-neu','wôôn','wôônt',1,'won',"o long : woon. Attention, won existe aussi (passé de winnen, gagner)."],
+['leren','apprendre',3,'leer','le|ren','léé-reu','léér','léért',1,'ler',"e long : leer. Devant r, le ee sonne presque « ii »."],
+['verjaren','avoir son anniversaire',3,'verjaar','ver|ja|ren','feur-yaa-reu','feur-yaar','feur-yaart',1,'verjar',"a long : verjaar. Mot belge (Wanneer verjaar jij ?) ; aux Pays-Bas on dit plutôt jarig zijn."],
+['zwemmen','nager',2,'zwem','zwem|men','zwè-meu','zwèm','zwèmt',0,'zwemm',"mm au milieu, e court : zwem."],
+['maken','faire',3,'maak','ma|ken','maa-keu','maak','maakt',0,'mak',"a long : maak."],
+['lopen','marcher',3,'loop','lo|pen','lôô-peu','lôôp','lôôpt',0,'lop',"o long : loop."],
+['denken','penser',1,'denk','den|ken','dèn-keu','dènk','dènkt',0,'',"n et k différents : denk."],
+['zitten','être assis',2,'zit','zit|ten','zi-teu','zitt','zitt',0,'zitt',"tt au milieu : zit. Il finit par t : jij zit, hij zit."]
+].map(([i,f,k,r,sp,p,pi,pt,c,bad,nb])=>({i,f,k,r,sp,p,pi,pt,c,bad,nb,t:/t$/.test(r)?r:r+'t'}));
+const KOL=['2 consonnes différentes','1 consonne + voyelle courte','1 consonne + voyelle longue'];
+const why1={1:"deux consonnes différentes au milieu",2:"une consonne doublée au milieu et une voyelle courte",3:"une seule consonne au milieu et une voyelle longue"};
+const items=[];
+const help=v=>'<p class="inf"><button class="say" data-say="'+v.i+'">'+ico+' '+v.i+'</button> <span class="small">('+v.f+')</span></p>';
+const opt=v=>{const o=[v.r,v.i];if(v.t!==v.r)o.push(v.t);if(v.bad)o.push(v.bad);return o};
+for(const v of PV){
+  items.push({k:'kol',c:v.c,top:'<div class="word" style="margin-top:18px;font-size:clamp(40px,10vw,72px)">'+v.i+'</div>',f:v.f,a:[KOL[v.k-1].toLowerCase()],o:KOL,fixed:1,longOpts:1,say:v.i,ans:'colonne '+v.k+' ('+KOL[v.k-1]+')',
+    why:v.sp+' : '+why1[v.k]+' → ik <b>'+v.r+'</b>. '+v.nb,pr:'<b>'+v.i+'</b> ≈ « '+v.p+' »'});
+  items.push({k:'ik',c:v.c,s:'Ik ___.',a:[v.r],o:opt(v),f:v.f,help:help(v),why:'Colonne '+v.k+' ('+why1[v.k]+'). '+v.nb,pr:'<b>ik '+v.r+'</b> ≈ « ik '+v.pi+' »'});
+  for(const [s,a,pr,w] of [
+    ['Jij ___.',v.t,'yèï '+v.pt,'jij devant le verbe : radical + t.'],
+    ['___ jij?',v.r,v.pi+' yèï','Inversion : le verbe passe devant jij, le t disparaît. jij '+v.t+' → '+cap(v.r)+' jij ?'],
+    ['Hij ___.',v.t,'hèï '+v.pt,'hij / zij / u : radical + t, même dans une question.'],
+    ['Wij ___.',v.i,'wèï '+v.p,'Pluriel (wij, jullie, zij) = l\'infinitif.']]){
+    items.push({k:s.startsWith('___')?'inv':'vv',c:v.c,s,a:[a],o:opt(v),f:v.f,help:help(v),why:w+(v.t===v.r&&a===v.r&&s!=='Wij ___.'?' Le radical '+v.r+' finit déjà par t : pas de deuxième t.':''),pr:'<b>'+fill(s,a).replace(/[.?]$/,'')+'</b> ≈ « '+pr+' »'});
+  }
+}
+quiz('L7',items,{kol:x=>x.k==='kol',ik:x=>x.k==='ik',vv:x=>x.k==='vv'&&Math.random()<.4,inv:x=>x.k==='inv'});
+$('verbs7').innerHTML=PV.filter(v=>v.c).map(v=>'<div class="vb"><div class="hd"><button class="say" data-say="'+v.i+'">'+ico+' '+v.i+'</button><span class="small">'+v.f+' · « '+v.p+' » · colonne '+v.k+'</span></div>'+
+  '<table><tbody>'+row('ik','ik '+v.r,'ik '+v.pi)+row('jij','jij '+v.t,'yèï '+v.pt)+row('inversion',cap(v.r)+' jij?',v.pi+' yèï','inv')+row('hij / zij','hij '+v.t,'hèï '+v.pt)+row('wij','wij '+v.i,'wèï '+v.p)+'</tbody></table>'+
+  '<p class="nb">'+v.sp+' · '+v.nb+'</p><p style="margin:10px 0 0"><button class="say" data-say="ik '+v.r+', jij '+v.t+', '+v.r+' jij?, hij '+v.t+', wij '+v.i+'">'+ico+' Écouter toute la conjugaison</button></p></div>').join('');
+}
 }
 </script>
 
@@ -932,7 +1029,8 @@ L2:['Ik, jij, hij, zij…','Les pronoms, les verbes zijn, heten, komen, wonen, s
 L3:['Mijn, jouw, zijn…','Les possessifs avec les objets de la classe : het is mijn pen, de pen is van mij.'],
 L4:['Het weer','Le temps qu\'il fait et les degrés : het regent, het is koud, het is min vijf graden.'],
 L5:['De nummers','Les nombres de 0 à 100 : l\'unité d\'abord, puis en, puis la dizaine. 42 = tweeënveertig.'],
-L6:['Woordvolgorde','L\'ordre des mots de l\'affiche : le verbe conjugué toujours 2e dans la hoofdzin, à la fin dans la bijzin.']};
+L6:['Woordvolgorde','L\'ordre des mots de l\'affiche : le verbe conjugué toujours 2e dans la hoofdzin, à la fin dans la bijzin.'],
+L7:['Het presens','La forme ik : infinitif moins -en, puis on ajuste l\'orthographe selon ce qu\'on entend : fiets, was, kook.']};
 function go(l){
   if(!T[l])l='L2';
   for(const k in T)document.getElementById(k).hidden=k!==l;
