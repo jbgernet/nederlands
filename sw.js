@@ -1,5 +1,5 @@
 // Cache pour l'usage hors connexion. Changer VERSION à chaque mise à jour du module.
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CACHE = 'neerlandais-' + VERSION;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 

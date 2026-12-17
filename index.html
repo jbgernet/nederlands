@@ -47,10 +47,10 @@ header p{margin:8px 0 0;opacity:.88;max-width:60ch}
 <nav class="lessons" aria-label="Leçons"><button data-l="L1">1 · Kort of lang</button><button data-l="L2">2 · Pronoms et verbes</button><button data-l="L3">3 · Mijn, jouw, zijn…</button><button data-l="L4">4 · Het weer</button><button data-l="L5">5 · De nummers</button><button data-l="L6">6 · Woordvolgorde</button><button data-l="L7">7 · Het presens</button></nav>
 <h1 id="h1">Kort of lang ?</h1>
 <p id="hp"></p>
-<div class="vbox"><label class="chip" for="vsel">Voix <select id="vsel" aria-label="Choisir la voix"><option>Recherche d'une voix néerlandaise…</option></select></label><button class="chip" id="vtest" type="button">Tester</button></div>
+<div class="vbox"><label class="chip" for="vsel">Voix <select id="vsel" aria-label="Choisir la voix"><option>Recherche d'une voix néerlandaise…</option></select></label><label class="chip" for="vrate">Vitesse <select id="vrate" aria-label="Vitesse de la voix"><option value=".65">lente</option><option value=".75">calme</option><option value=".85">normale</option><option value="1">rapide</option></select></label><button class="chip" id="vtest" type="button">Tester</button></div>
 <p class="small vhint" id="vstat"></p>
 <details class="small vhint" id="vdiag"><summary>Voix détectées sur cet appareil</summary><ul id="vdiagl" style="margin:6px 0 0;padding-left:18px"></ul></details>
-<style>.vbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#vsel{font:inherit;color:inherit;background:transparent;border:0;max-width:62vw;padding:0 2px}#vsel option{color:#13213b}#vtest{cursor:pointer;border:0;color:inherit;font:inherit}.vhint{color:inherit;opacity:.85;margin:8px 0 0}</style>
+<style>.vbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#vsel,#vrate{font:inherit;color:inherit;background:transparent;border:0;max-width:62vw;padding:0 2px}#vsel option,#vrate option{color:#13213b}#vtest{cursor:pointer;border:0;color:inherit;font:inherit}.vhint{color:inherit;opacity:.85;margin:8px 0 0}</style>
 </div></header>
 <div id="L1">
 
@@ -959,13 +959,16 @@ function pick(){
 function hint(vs){const best=vs.length?Math.max(...vs.map(vq)):0;
   $('vstat').textContent=SYS?'L\'app laisse l\'iPhone choisir la voix néerlandaise de Réglages › Accessibilité › Contenu énoncé › Voix › Néerlandais. Choisis-y Xander (Premium), puis touche Tester.':
     best<2?'Safari ne montre aux sites web que les voix intégrées, pas celles que tu télécharges (Améliorée, Premium). Pour essayer quand même ta voix téléchargée, choisis « Réglage de l\'iPhone » dans le menu.':''}
+let RATE=.75;try{RATE=+(localStorage.getItem('nl-rate')||.75)}catch(e){}
+$('vrate').value=String(RATE).replace(/^0/,'');if(!$('vrate').value)$('vrate').value='.75',RATE=.75;
+$('vrate').onchange=()=>{RATE=+$('vrate').value;try{localStorage.setItem('nl-rate',RATE)}catch(e){}say('Goedemorgen! Hoe gaat het met jou?')};
 $('vtest').onclick=()=>say('Goedemorgen! Hoe gaat het met jou?');
 if(ss){pick();ss.addEventListener('voiceschanged',pick);[300,1000,2500,5000].forEach(t=>setTimeout(pick,t));
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)pick()});addEventListener('pageshow',pick)}else pick();
 $('vdiag').addEventListener('toggle',()=>{if(!$('vdiag').open||!ss)return;const a=ss.getVoices(),n=a.filter(v=>/^nl/i.test(v.lang));
   $('vdiagl').innerHTML='<li>'+a.length+' voix au total, dont '+n.length+' en néerlandais</li>'+n.map(v=>'<li>'+v.name+' · '+v.lang+' · '+qn[vq(v)]+'<br><span style="opacity:.7">'+v.voiceURI+'</span></li>').join('')});
 window.nlSay=(t,s)=>say(t,s);
-function say(t,slow){if(!ss)return;try{ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=V?V.lang.replace('_','-'):'nl-NL';if(V&&!SYS)u.voice=V;u.rate=slow?.5:.9;ss.speak(u)}catch(e){}}
+function say(t,slow){if(!ss)return;try{ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=V?V.lang.replace('_','-'):'nl-NL';if(V&&!SYS)u.voice=V;u.rate=slow?Math.min(.5,RATE*.7):RATE;ss.speak(u)}catch(e){}}
 
 function split(x,mark){return x.s.map((syl,n)=>{if(!mark||n!==x.t)return syl;const p=syl.indexOf(x.v);return syl.slice(0,p)+'<span class="v">'+x.v+'</span>'+syl.slice(p+x.v.length)}).join('<span class="dot">·</span>')}
 const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
