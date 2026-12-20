@@ -8,7 +8,7 @@ Usage :
 Clé : variable GOOGLE_TTS_API_KEY, ou en-tête X-Goog-Api-Key ajouté par le proxy (Network secrets).
 Chaque fichier s'appelle audio/<id>.mp3, id = FNV-1a 32 bits du texte (même calcul que fnv() dans index.html).
 """
-import base64, json, os, sys, urllib.request, urllib.error
+import base64, json, os, sys, time, urllib.request, urllib.error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUDIO = os.path.join(ROOT, 'audio')
@@ -32,11 +32,17 @@ def call(path, body=None):
     if key:
         headers['X-Goog-Api-Key'] = key
     req = urllib.request.Request(API + path, data=json.dumps(body).encode() if body else None, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as e:
-        sys.exit('Erreur Google %s : %s' % (e.code, e.read().decode()[:500]))
+    for attente in (0, 5, 15, 30, 60, 60, 60):
+        time.sleep(attente)
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode()[:500]
+            # Quota par minute dépassé (429) ou erreur passagère : on attend et on réessaie.
+            if e.code not in (429, 500, 503):
+                sys.exit('Erreur Google %s : %s' % (e.code, msg))
+    sys.exit('Erreur Google : quota toujours dépassé, réessayer plus tard.')
 
 
 def main():

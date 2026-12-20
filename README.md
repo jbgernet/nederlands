@@ -1,6 +1,6 @@
 # Nederlands · révision
 
-Module de révision de néerlandais (cours à Bruxelles) : voyelles courtes et longues, pronoms et verbes, possessifs, la météo. La prononciation utilise la voix néerlandaise (nl-NL) de l'appareil.
+Module de révision de néerlandais (cours à Bruxelles), rangé par chapitre du livre : H1 Wie ben jij ? (se présenter, alphabet, ik / jij, de / het, sons du livre, « Dit kan ik ! » avec évaluation sans aide), H2 Wie is dat ? (pronoms et verbes, possessifs, présent, ordre des mots), H3 Hoeveel ? (nombres, météo). La prononciation utilise la voix néerlandaise (nl-NL) de l'appareil.
 
 ## Utiliser
 
