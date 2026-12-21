@@ -1,5 +1,5 @@
 // Cache pour l'usage hors connexion. Changer VERSION à chaque mise à jour du module.
-const VERSION = 'v12';
+const VERSION = 'v13';
 const CACHE = 'neerlandais-' + VERSION;
 // Les enregistrements audio ne changent jamais (leur nom vient du texte) : cache à part, gardé entre les versions.
 const AUDIO = 'neerlandais-audio';

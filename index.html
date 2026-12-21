@@ -50,7 +50,7 @@ header p{margin:8px 0 0;opacity:.88;max-width:60ch}
 <nav class="lessons" aria-label="Leçons">
 <div class="grp"><span>H1 · Wie ben jij ?</span><button data-l="L8">Wie ben jij ?</button><button data-l="L1">Kort of lang</button><button data-l="L9">Dit kan ik !</button></div>
 <div class="grp"><span>H2 · Wie is dat ?</span><button data-l="L10">Wie is dat ?</button><button data-l="L2">Pronoms et verbes</button><button data-l="L3">Mijn, jouw, zijn…</button><button data-l="L7">Het presens</button><button data-l="L6">Woordvolgorde</button><button data-l="L11">Dit kan ik !</button></div>
-<div class="grp"><span>H3 · Hoeveel ?</span><button data-l="L5">De nummers</button><button data-l="L4">Het weer</button></div>
+<div class="grp"><span>H3 · Hoeveel ?</span><button data-l="L5">De nummers</button><button data-l="L4">Het weer</button><button data-l="L12">Hoeveel kost het ?</button><button data-l="L13">Dit kan ik !</button></div>
 </nav>
 <h1 id="h1">Kort of lang ?</h1>
 <p id="hp"></p>
@@ -294,10 +294,11 @@ footer{padding:20px 0 40px}
 
 <!-- ============ LEÇON 4 : het weer ============ -->
 <div id="L4" hidden>
+<style>.wab{max-width:440px;margin:18px auto 4px;padding:12px 16px;border-radius:4px 16px 16px 16px;background:light-dark(#e3f5dd,#1d3b2a);text-align:start}</style>
 <div class="wrap qcard"><div class="card">
 <div class="bar">
 <div class="seg" role="group" aria-label="Exercice">
-<button data-q="L4" data-set="weer" aria-pressed="true">Quel temps fait-il ?</button>
+<button data-q="L4" data-set="weer" aria-pressed="true">Quel temps fait-il ?</button><button data-q="L4" data-set="het" aria-pressed="false">Het is / het…</button><button data-q="L4" data-set="vraag" aria-pressed="false">Quelle question ?</button><button data-q="L4" data-set="graden" aria-pressed="false">👂 Degrés</button><button data-q="L4" data-set="bericht" aria-pressed="false">WhatsApp</button>
 </div>
 <label class="tg"><input type="checkbox" data-hidefr="L4"> Cacher la traduction</label>
 </div>
@@ -318,6 +319,39 @@ footer{padding:20px 0 40px}
 <p style="margin-top:-6px;max-width:70ch">On demande aussi : <button class="say" data-say="Wat is de temperatuur?">Wat is de temperatuur ?</button> Sous zéro, on dit <b>min</b> : -5 = <i>min vijf graden</i>. <b>Spreekoefening</b> : dis la température à voix haute, puis touche le thermomètre pour vérifier.</p>
 <div class="thermo" id="thermo"></div>
 <p class="small">Les nombres de 21 à 99 se disent à l'envers : l'unité, puis <i>en</i>, puis la dizaine. 26 = zes-en-twintig (« six et vingt »).</p>
+</div></section>
+<section><div class="wrap">
+<h2>« Il fait » = het is</h2>
+<div class="box">
+<p style="margin:0;max-width:70ch">Pour parler du temps, le sujet est toujours <b>het</b>. Il ne représente rien, comme le « il » de « il pleut » : c'est une phrase <b>impersonnelle</b> (<i>onpersoonlijke zin</i>). On ne dit jamais <i>hij</i>, qui est réservé à une personne ou une chose précise.</p>
+<table class="stack vt"><thead><tr><th>Construction</th><th>Exemples</th><th>En français</th></tr></thead><tbody>
+<tr><td><b>het is</b> + adjectif</td><td><button class="say" data-say="Het is koud.">Het is koud.</button> <button class="say" data-say="Het is heel warm.">Het is heel warm.</button></td><td>il <b>fait</b> froid, il <b>fait</b> très chaud</td></tr>
+<tr><td><b>het is</b> + adjectif + <b>weer</b></td><td><button class="say" data-say="Het is mooi weer.">Het is mooi weer.</button> <button class="say" data-say="Het is slecht weer.">Het is slecht weer.</button></td><td>il <b>fait</b> beau, il <b>fait</b> mauvais</td></tr>
+<tr><td><b>het</b> + verbe</td><td><button class="say" data-say="Het regent.">Het regent.</button> <button class="say" data-say="Het vriest.">Het vriest.</button></td><td>il pleut, il gèle</td></tr>
+</tbody></table>
+<p style="margin:0;max-width:70ch"><b>Trois pièges pour un francophone</b> : « il fait » ne se traduit pas avec <i>maken</i> ni <i>doen</i>, c'est <b>is</b>. « Temps » a deux traductions : <b>het weer</b> (la météo) et <b>de tijd</b> (l'heure, la durée). Et « très » se dit <b>heel</b>, pas <i>veel</i> (beaucoup).</p>
+<p style="margin:0;max-width:70ch">Seule exception de la liste : <button class="say" data-say="De zon schijnt.">De zon schijnt.</button> Ici le sujet est vraiment le soleil, pas <i>het</i>.</p>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Les trois questions du livre</h2>
+<div class="qa">
+<button class="say" data-say="Wat voor weer is het?"><span><b>Wat voor</b> weer is het ?</span> <span class="small">Quel temps fait-il ? <i>Wat voor</i> = « quelle sorte de ». Réponse : Het is mooi weer.</span></button>
+<button class="say" data-say="Hoeveel graden is het?"><span><b>Hoeveel</b> graden is het ?</span> <span class="small">Combien de degrés fait-il ? Réponse : Het is 22 graden.</span></button>
+<button class="say" data-say="Wat is de temperatuur?"><span><b>Wat</b> is de temperatuur ?</span> <span class="small">Quelle est la température ? Même réponse : Het is 22 graden.</span></button>
+</div>
+<p class="small">Dans les trois, le verbe <b>is</b> vient juste après le bloc interrogatif, puis le sujet. <i>Graden</i> est au pluriel après un nombre, contrairement à <i>euro</i>. On dit <i>één graad</i>, mais <i>twee graden</i>.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Un message WhatsApp sur le temps</h2>
+<div class="box">
+<p style="margin:0;max-width:70ch">Le chapitre te demande d'en écrire un. Quatre étapes suffisent, avec des phrases courtes :</p>
+<table class="stack vt"><thead><tr><th>Étape</th><th>Exemple</th><th>Sens</th></tr></thead><tbody id="wa4"></tbody></table>
+<p style="margin:0;max-width:70ch"><b>L'inversion</b> : si tu commences par <i>hier</i> (ici), <i>vandaag</i> (aujourd'hui) ou <i>morgen</i> (demain), le verbe reste en 2e place et <b>het</b> passe derrière : <i>Het is koud</i> → <i>Vandaag <b>is het</b> koud</i>.</p>
+<p class="small" style="margin:0">Message d'entraînement, écrit pour ce module. Pour écrire le tien et le faire vérifier : <b>Dit kan ik !</b> du chapitre 3, compétence 9.</p>
+</div>
 </div></section>
 <div style="height:40px"></div>
 </div>
@@ -356,6 +390,8 @@ footer{padding:20px 0 40px}
 <div class="rule"><p style="margin:0 0 6px"><b>Spelling !</b> Après <b>twee</b> et <b>drie</b>, on écrit <b>ën</b> avec un tréma : sinon on lirait « eeen » ou « ieen ». Le tréma montre qu'une nouvelle syllabe commence.</p>
 <button class="say" data-say="tweeënveertig">42 twee·ën·veertig</button><button class="say" data-say="drieënzestig">63 drie·ën·zestig</button></div>
 <div class="rule"><p style="margin:0"><b>-tien</b> = 13 à 19, <b>-tig</b> = les dizaines : dertien (13) / dertig (30), veertien (14) / veertig (40). Trois dizaines changent un peu : drie → <b>der</b>tig, vier → <b>veer</b>tig, acht → <b>t</b>achtig. On écrit tout en un seul mot.</p></div>
+<div class="rule"><p style="margin:0 0 6px"><b>L'accent</b> tombe sur <b>le début du mot</b>. Le livre souligne la voyelle accentuée : d<u>e</u>rtien, d<u>e</u>rtig, tw<u>ee</u>ëndertig, v<u>ij</u>fenzeventig, n<u>e</u>genenveertig. En français on appuie sur la fin : c'est l'habitude à perdre. Comme dertien et dertig commencent pareil, écoute la <b>fin</b> pour les distinguer : -tien « tiin », -tig « teukh ».</p>
+<button class="say" data-say="tweeëndertig">32 <u>twee</u>ëndertig</button><button class="say" data-say="vijfenzeventig">75 <u>vijf</u>enzeventig</button><button class="say" data-say="negenenveertig">49 <u>ne</u>genenveertig</button></div>
 </div></section>
 
 <section><div class="wrap">
@@ -584,6 +620,7 @@ footer{padding:20px 0 40px}
 .cdo{display:block;text-align:center;font-size:13px;color:var(--mute);margin-top:12px}
 .tin{display:flex;gap:8px;max-width:560px;margin:14px auto 4px}
 .tin input{flex:1;font:inherit;font-size:20px;padding:10px 14px;border-radius:12px;border:2px solid var(--blue);background:var(--bg);color:var(--ink);min-height:52px}
+.tin.wa{flex-direction:column}.tin textarea{font:inherit;font-size:18px;padding:10px 14px;border-radius:12px;border:2px solid var(--blue);background:var(--bg);color:var(--ink);resize:vertical}.tin textarea.ok{border-color:var(--ok)}.tin textarea.ko{border-color:var(--bad)}
 .tin input.ok{border-color:var(--ok)}.tin input.ko{border-color:var(--bad)}
 .intro{max-width:60ch;margin:18px auto 6px}.intro li{margin:4px 0}
 .dki{max-width:820px}
@@ -779,6 +816,113 @@ footer{padding:20px 0 40px}
 <p style="margin-top:-6px;max-width:70ch">Kan je het alleen, met hulp of nog niet ? La grille de la dernière page du chapitre. Coche toi-même, ou passe l'évaluation finale : elle remplit la grille d'après tes réponses (tu peux corriger ensuite).</p>
 <table class="stack dki"><thead><tr><th>Ik kan…</th><th>Mon niveau</th></tr></thead><tbody id="grid11"></tbody></table>
 <p class="small" id="hist11"></p>
+</div></section>
+<div style="height:40px"></div>
+</div>
+
+<!-- ============ H3 · Hoeveel kost het ? (livre, chapitre 3) ============ -->
+<div id="L12" hidden>
+<style>
+.tagp{display:inline-block;font-family:Fraunces,Georgia,serif;font-size:clamp(34px,8vw,52px);background:var(--soft);border-radius:16px;padding:6px 22px;line-height:1.25}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.shop button{display:grid;gap:2px;justify-items:center;padding:12px 8px;border-radius:16px;text-align:center}
+.shop .e{font-size:34px;line-height:1.2}.shop b{color:var(--blue)}.shop span:last-child{font-size:13px;color:var(--mute)}
+.exp{display:grid;gap:14px}.exp .box p{margin:0;max-width:70ch}.exp h3{margin:0}
+.exp .say{text-align:start;justify-content:flex-start}
+.exl{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<div class="wrap qcard"><div class="card">
+<div class="bar">
+<div class="seg" role="group" aria-label="Exercice">
+<button data-q="L12" data-set="hoor" aria-pressed="true">👂 Quel prix ?</button><button data-q="L12" data-set="zeg" aria-pressed="false">Dire le prix</button><button data-q="L12" data-set="kost" aria-pressed="false">Kost of kosten ?</button><button data-q="L12" data-set="vraag" aria-pressed="false">Poser la question</button><button data-q="L12" data-set="winkel" aria-pressed="false">👂 Au magasin</button><button data-q="L12" data-set="lw" aria-pressed="false">De of het ?</button>
+</div>
+<label class="tg"><input type="checkbox" data-hidefr="L12"> Cacher la traduction</label>
+</div>
+<div class="prog"><i data-pg="L12"></i></div>
+<div class="small" data-cnt="L12"></div>
+<div data-play="L12"><p class="q">Chargement…</p></div>
+</div></div>
+<div class="wrap"><p class="small">👂 = compréhension orale. Les prix de « Quel prix ? » sont ceux de l'exercice 13 du livre, les objets viennent de la page « Cursist A ».</p></div>
+
+<section><div class="wrap">
+<h2>Lire un prix à voix haute</h2>
+<div class="exp">
+<div class="box">
+<h3>1 · Le mot euro prend la place de la virgule</h3>
+<p>On dit d'abord les euros, puis <b>euro</b>, puis les centimes : € 2,25 → <i>twee <b>euro</b> vijfentwintig</i>. Le mot <b>cent</b> à la fin est facultatif. C'est comme en français : « deux euros vingt-cinq ».</p>
+<p>Attention, il y a <b>deux nombres à l'envers</b> dans un prix comme € 89,95 : <i>negen·en·tachtig euro vijf·en·negentig</i>. Traite-les l'un après l'autre : écoute jusqu'à <i>euro</i>, note 89, puis écoute la suite.</p>
+</div>
+<div class="box">
+<h3>2 · Toujours deux chiffres après la virgule</h3>
+<p>À l'écrit : <b>€ 26,30</b> ou <b>26,30 euro</b>, jamais 26,3. Le zéro compte, parce qu'on lit les centimes comme un nombre entier : ,30 = <i>dertig</i>, mais ,03 = <i>drie cent</i>. Le signe € se met <b>devant</b> le nombre, le mot euro <b>derrière</b>.</p>
+</div>
+</div>
+<h3 style="margin:22px 0 6px">Je zegt / je schrijft</h3>
+<table class="stack vt"><thead><tr><th>Écouter</th><th>Je schrijft</th><th>Je zegt</th><th>Aussi possible</th></tr></thead><tbody id="pr12"></tbody></table>
+</div></section>
+
+<section><div class="wrap">
+<h2>Les moitiés : halve, anderhalve, en half</h2>
+<div class="exp"><div class="box">
+<p><b>een halve euro</b> = € 0,50. <i>Half</i> est un adjectif : il prend un <b>-e</b> devant un mot en <b>de</b> (de euro → een halv<b>e</b> euro). Le f devient v entre deux voyelles.</p>
+<p><b>anderhalve euro</b> = € 1,50. Mot à mot « l'autre à moitié » : un entier, et le deuxième à moitié. C'est un seul mot, il veut dire <b>1,5</b>, et le nom qui suit reste au singulier. Le piège : <i>anderhalve</i> n'est pas 2,5.</p>
+<p><b>… en half</b> = ,50 à partir de deux : € 7,50 → <i>zeven euro <b>en half</b></i>, comme « sept euros et demi ».</p>
+<div class="exl"><button class="say" data-say="een halve euro">€ 0,50 een halve euro</button><button class="say" data-say="anderhalve euro">€ 1,50 anderhalve euro</button><button class="say" data-say="zeven euro en half">€ 7,50 zeven euro en half</button></div>
+<p class="small"><i>Zeven euro en half</i> s'entend surtout en Belgique. Aux Pays-Bas on dit plutôt <i>zeven euro vijftig</i> ou <i>zevenenhalve euro</i>. <i>Zeven euro vijftig</i> marche partout.</p>
+</div></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Hoeveel kost… of hoeveel kosten… ?</h2>
+<div class="exp"><div class="box">
+<p>Le verbe est <b>kosten</b> (coûter). Il s'accorde avec <b>l'objet</b>, comme en français (« combien coûte », « combien coûtent ») :</p>
+<p><b>1 objet → kost</b> · <b>plusieurs objets → kosten</b>. Le radical <i>kost</i> finit déjà par t, donc on n'en ajoute pas un deuxième (comme <i>heet</i>).</p>
+<div class="exl"><button class="say" data-say="Hoeveel kost het boek?">Hoeveel <b>kost</b> het boek ?</button><button class="say" data-say="Het boek kost twintig euro dertig.">Het boek <b>kost</b> twintig euro dertig.</button><button class="say" data-say="Hoeveel kosten de balpennen?">Hoeveel <b>kosten</b> de balpennen ?</button><button class="say" data-say="De balpennen kosten drie euro en half.">De balpennen <b>kosten</b> drie euro en half.</button></div>
+<p><b>L'ordre des mots</b> : dans la question, <i>hoeveel</i> + <b>verbe</b> + objet. Dans la réponse, objet + <b>verbe</b> + prix. Le verbe est toujours en 2e place. On n'ajoute rien pour « est-ce que ».</p>
+<p><b>Trois pièges</b> : <i>de schaar</i> est singulier (« les ciseaux » en français) → <i>de schaar <b>kost</b></i>. <i>De doos pralines</i> et <i>de fles parfum</i> : c'est la boîte ou la bouteille qui compte, donc <i><b>kost</b></i>. Et entre les deux noms, pas de mot pour « de ».</p>
+<p class="small">On entend aussi souvent <i>Wat kost het boek ?</i> Le livre utilise <i>Hoeveel kost… ?</i></p>
+</div></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>3 euro, pas 3 euro's</h2>
+<div class="exp"><div class="box">
+<p>Règle du livre : <b>après un nombre, euro reste au singulier</b>. <i>3 euro, 88,50 euro, honderd euro</i>. Même chose pour <b>cent</b>. En français on met un s, en néerlandais non.</p>
+<table class="stack vt"><thead><tr><th>Après un nombre</th><th>Mots</th><th>Exemples</th></tr></thead><tbody>
+<tr><td><b>Singulier</b></td><td>euro, cent, jaar, uur, kilo, meter</td><td><button class="say" data-say="vijf euro">vijf euro</button> <button class="say" data-say="vijf jaar">vijf jaar</button></td></tr>
+<tr><td><b>Pluriel</b></td><td>graden, maanden, dagen, minuten</td><td><button class="say" data-say="vijf graden">vijf graden</button> <button class="say" data-say="vijf maanden">vijf maanden</button></td></tr>
+</tbody></table>
+<p class="small">Seul euro est dans la grammaire de ce chapitre ; les autres mots sont un complément pour t'éviter de généraliser à graden. Le pluriel <i>euro's</i> existe quand on parle des pièces elles-mêmes, pas d'un prix.</p>
+</div></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Les objets du livre</h2>
+<p style="margin-top:-6px;max-width:70ch"><b>Spreekoefening</b> : pose la question à voix haute, réponds avec le prix, puis touche l'objet pour entendre la réponse. Les prix des numéros impairs sont imprimés dans le livre, les autres sont ceux que tu as notés en classe.</p>
+<div class="shop" id="shop12"></div>
+<p class="small">Mots belges : <i>de pralines</i> (NL : de bonbons), <i>het filmticket</i> (NL : ook het bioscoopkaartje).</p>
+</div></section>
+<div style="height:40px"></div>
+</div>
+
+<!-- ============ H3 · Dit kan ik ! ============ -->
+<div id="L13" hidden>
+<div class="wrap qcard"><div class="card">
+<div class="bar">
+<div class="seg" role="group" aria-label="Mode">
+<button data-m13="train" aria-pressed="true">S'entraîner sans aide</button><button data-m13="eval" aria-pressed="false">Évaluation finale</button>
+</div>
+</div>
+<div class="prog"><i id="pg13"></i></div>
+<div class="small" id="cnt13"></div>
+<div id="play13"><p class="q">Chargement…</p></div>
+</div></div>
+
+<section><div class="wrap">
+<h2>Dit kan ik ! · hoofdstuk 3</h2>
+<p style="margin-top:-6px;max-width:70ch">Kan je het alleen, met hulp of nog niet ? La grille de la dernière page du chapitre. Coche toi-même, ou passe l'évaluation finale : elle remplit la grille d'après tes réponses (tu peux corriger ensuite). Pour les messages WhatsApp (compétence 9), l'app vérifie que les éléments demandés sont là, pas toute la grammaire : compare ton texte avec le modèle.</p>
+<table class="stack dki"><thead><tr><th>Ik kan…</th><th>Mon niveau</th></tr></thead><tbody id="grid13"></tbody></table>
+<p class="small" id="hist13"></p>
 </div></section>
 <div style="height:40px"></div>
 </div>
@@ -994,7 +1138,47 @@ const Q4=WE.map(x=>{
   const o=[x.disp].concat(shuf(pool).slice(0,3).map(y=>y.disp));
   return {k:'weer',c:1,top:'<div class="emo" aria-hidden="true">'+x.e+'</div><p class="q">Hoe is het weer?</p>',a:[x.disp.toLowerCase()],o,say:x.disp,longOpts:1,f:x.f,why:x.why,pr:'« '+x.pr+' »'};
 });
-quiz('L4',Q4,{weer:()=>1});
+/* --- Chapitre 3 : phrases avec het, questions, degrés, messages --- */
+{
+const hear=t=>'<div class="hear"><button class="say" data-say="'+t+'">'+ico+' Écouter</button><button class="say" data-sl="'+t+'">'+ico+' Lentement</button></div>';
+[
+['Het ___ mooi weer.','is',['maakt','doet'],'Il fait beau.','« Il fait » + temps = het is. Jamais maken ni doen.',1],
+['Het ___ slecht weer.','is',['maakt','heeft'],'Il fait mauvais.','« Il fait » + temps = het is.',1],
+['Het ___ bewolkt.','is',['heeft','maakt'],'Le ciel est nuageux.','bewolkt est un adjectif : het is + adjectif.',1],
+['___ regent.','het',['hij','de'],'Il pleut.','Phrase impersonnelle : toujours het, jamais hij.',1],
+['___ is heel koud.','het',['hij','er'],'Il fait très froid.','Phrase impersonnelle : toujours het.',1],
+['Het ___.','regent',['regen','regenen','is regent'],'Il pleut.','regenen est un verbe : het + regent, avec le t de la 3e personne, et sans is. (de regen = la pluie)',1],
+['Het ___.','vriest',['vries','is vriest','vriezen'],'Il gèle.','vriezen est un verbe : het vriest, sans is.',1],
+['De zon ___.','schijnt',['schijn','is schijnt','schijnen'],'Le soleil brille.','Un seul soleil : radical schijn + t. Ici le sujet est de zon, pas het.',1],
+['Het is ___ warm.','heel',['veel','goed'],'Il fait très chaud.','« Très » = heel. veel veut dire « beaucoup ».',1],
+['Het is slecht ___.','weer',['tijd','temperatuur'],'Il fait mauvais.','La météo = het weer. de tijd = le temps qui passe, l\'heure.',1],
+['Het is twintig ___.','graden',['graad','euro'],'Il fait 20 degrés.','Après un nombre plus grand que 1, graden est au pluriel (à la différence de euro).',1],
+['Het is ___ vijf graden.','min',['onder','geen'],'Il fait moins cinq.','Sous zéro : min + le nombre.',1],
+['Vandaag ___ koud.','is het',['het is','is'],'Aujourd\'hui, il fait froid.','La phrase commence par vandaag : le verbe reste en 2e place, het passe derrière (inversion).',0],
+['Hier ___.','regent het',['het regent','is het regent'],'Ici, il pleut.','La phrase commence par hier : verbe en 2e place, puis het.',0]
+].forEach(([s,a,d,f,why,c])=>Q4.push({k:'het',c,s,a:[a],o:[a].concat(d),f,why}));
+const QW4=['Wat voor weer is het?','Hoeveel graden is het?','Hoeveel kost het?','Hoe gaat het?'];
+[
+['Het is mooi weer.',0,'Il fait beau.'],['Het is slecht weer. Het regent.',0,'Il fait mauvais. Il pleut.'],['Het is heel koud.',0,'Il fait très froid.'],['De zon schijnt.',0,'Le soleil brille.'],
+['Het is tweeëntwintig graden.',1,'Il fait 22 degrés.'],['Het is min vijf graden.',1,'Il fait moins 5.'],['Het is achtendertig graden.',1,'Il fait 38 degrés.']
+].forEach(([r,q,f])=>Q4.push({k:'vraag',c:1,top:'<p class="q" style="margin-top:18px">Quelle est la question ?</p><div class="ctxnl" style="font-size:clamp(20px,4.5vw,30px)">– … ?<br>– '+r+'</div>',a:[QW4[q].toLowerCase()],o:QW4,longOpts:1,ans:QW4[q],
+  say:QW4[q]+' '+r,rv:r,f,why:q?'On répond par un nombre de degrés : Hoeveel graden is het ? On peut aussi demander : Wat is de temperatuur ?':'On décrit le temps : Wat voor weer is het ?'}));
+[[-5,'min vijf',[5,-15,-50]],[8,'acht',[80,18,-8]],[22,'tweeëntwintig',[20,12,-22]],[38,'achtendertig',[83,28,30]],[20,'twintig',[12,2,-20]],[-2,'min twee',[2,-12,-20]],[13,'dertien',[30,3,-13]],[30,'dertig',[13,3,40]],[24,'vierentwintig',[42,14,20]]].forEach(([n,w,d],j)=>{
+  const t='Het is '+w+' graden.',o=[n].concat(d).map(x=>(x+'°').replace('-','−'));
+  Q4.push({k:'graden',c:j<6?1:0,top:'<p class="q" style="margin-top:18px">Hoeveel graden is het ?</p>'+hear(t),say:t,a:[o[0]],o,f:'',ans:o[0],rv:o[0],
+    why:'Tu as entendu : « <b>'+t+'</b> »'+(n<0?' min = moins.':n>20&&n%10?' L\'unité d\'abord, la dizaine ensuite.':'')});
+});
+[
+['Hoi Mia! Hoe gaat het? Hier is het slecht weer. Het regent en het is acht graden. En bij jou? Groetjes, Karim','Salut Mia ! Comment ça va ? Ici, il fait mauvais. Il pleut et il fait 8 degrés. Et chez toi ? Bises, Karim',[
+ ['Quel temps fait-il chez Karim ?','il pleut',['il gèle','il fait soleil','il fait chaud']],['Quelle température ?','8 degrés',['18 degrés','80 degrés','moins 8']],['Que demande-t-il à Mia ?','le temps chez elle',['le prix d\'un livre','son nom de famille','son adresse']]]],
+['Dag Karim! Hier is het mooi weer. De zon schijnt en het is heel warm: het is achtendertig graden! Tot ziens, Mia','Bonjour Karim ! Ici, il fait beau. Le soleil brille et il fait très chaud : 38 degrés ! Au revoir, Mia',[
+ ['Quel temps fait-il chez Mia ?','beau et très chaud',['beau mais froid','nuageux','mauvais']],['Quelle température ?','38 degrés',['83 degrés','28 degrés','18 degrés']]]],
+['Hallo Anna! Vandaag is het heel koud. Het vriest: het is min vijf graden. Morgen is het zonnig. Groetjes, Pavel','Salut Anna ! Aujourd\'hui, il fait très froid. Il gèle : il fait moins 5. Demain, il y aura du soleil. Bises, Pavel',[
+ ['Quel temps fait-il aujourd\'hui ?','il gèle',['il pleut','il fait soleil','il fait chaud']],['Et demain ?','du soleil',['de la pluie','du gel','des nuages']]]]
+].forEach(([t,fr,qs])=>qs.forEach(([q,a,d])=>Q4.push({k:'bericht',c:0,top:'<div class="wab">'+t+'</div><p class="q" style="font-size:18px;color:var(--ink)"><b>'+q+'</b></p>',say:t,quiet:1,rv:q,a:[a],o:[a].concat(d),longOpts:1,ans:a,f:'',why:'<br><span class="small">'+fr+'</span>'})));
+}
+quiz('L4',Q4,{weer:x=>x.k==='weer',het:x=>x.k==='het',vraag:x=>x.k==='vraag',graden:x=>x.k==='graden',bericht:x=>x.k==='bericht'});
+$('wa4').innerHTML=[['1 · Saluer','Hoi Mia! Hoe gaat het?','Salut Mia ! Comment ça va ?'],['2 · Le temps','Hier is het slecht weer. Het regent.','Ici, il fait mauvais. Il pleut.'],['3 · Les degrés','Het is acht graden.','Il fait 8 degrés.'],['4 · Demander et conclure','Wat voor weer is het bij jou? Groetjes, Karim','Quel temps fait-il chez toi ? Bises, Karim']].map(([a,b,c])=>'<tr><td><b>'+a+'</b></td><td><button class="say" data-say="'+b+'">'+ico+'<span>'+b+'</span></button></td><td>'+c+'</td></tr>').join('');
 /* ================= LEÇON 5 ================= */
 const U=['nul','een','twee','drie','vier','vijf','zes','zeven','acht','negen','tien','elf','twaalf','dertien','veertien','vijftien','zestien','zeventien','achttien','negentien'];
 const UP=['neul','één','twéé','drii','fiir','fèïf','zès','zéé-veun','akht','néé-kheun','tiin','èlf','twaalf','dèr-tiin','féér-tiin','fèïf-tiin','zès-tiin','zéé-veun-tiin','akh-tiin','néé-kheun-tiin'];
@@ -1420,14 +1604,16 @@ $('snd1').innerHTML=SND.map(([h,f,l])=>'<h3 style="margin:18px 0 8px">'+h+' <spa
 }
 
 /* ---------- moteur « Dit kan ik ! » (réponse écrite), commun aux chapitres ---------- */
+// 7e élément d'une question (facultatif) : sy = texte lu en réponse, n = nombre de réponses à montrer,
+// ck = message libre, liste [élément, regex] à trouver dans le texte.
 // O : CD = grille, DK = questions, gram = n° de la ligne grammaire, spell = n° de l'épellation, key = préfixe localStorage
 function ditKan(N,O){
 const CD=O.CD;
-const DK=O.DK.map(([d,p,au,ctx,a,strict],id)=>{
+const DK=O.DK.map(([d,p,au,ctx,a,strict,ex],id)=>{
   let sy=a[0];
   if(ctx.includes('___')){let s=ctx.replace(/\s*\([^)]*\)\s*$/,'');if(s.includes('→'))s=s.split('→')[1].trim();const q=s.indexOf('___');sy=s.replace('___',q===0||/[.?!]\s*$/.test(s.slice(0,q))?cap(a[0]):a[0])}
   if(d===O.spell)sy=au;
-  return {id,d,p,au,ctx,a,sy,strict};
+  return {id,d,p,au,ctx,a,sy,strict,...ex};
 });
 DK.forEach(x=>{if(x.au)NLT.add(x.au);NLT.add(x.sy)});
 // formes équivalentes : zij / ze, wij / we, chiffres / lettres
@@ -1436,8 +1622,9 @@ const norm=s=>' '+s.toLowerCase().normalize('NFC').replace(/[’‘`´]/g,"'").r
 const ACC=x=>{if(x._acc)return x._acc;const s=new Set();for(const t of x.a){const n=norm(t);for(const v of [n,n.replace(/ jij /g,' je '),n.replace(/ je /g,' jij '),n.replace(/ jouw /g,' je ')])s.add(v)}return x._acc=s};
 const lev=(a,b)=>{const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
   for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]};
-const accepts=(x,v)=>!(x.strict&&/\d/.test(v))&&ACC(x).has(norm(v));
-const close=(x,v)=>{const n=norm(v);return [...ACC(x)].some(a=>lev(a,n)<=2)};
+const miss=(x,v)=>{const t=v.toLowerCase().normalize('NFC').replace(/[’‘`´]/g,"'").replace(/\s+/g,' ');return x.ck.filter(c=>!c[1].test(t)).map(c=>c[0])};
+const accepts=(x,v)=>x.ck?!miss(x,v).length:!(x.strict&&/\d/.test(v))&&ACC(x).has(norm(v));
+const close=(x,v)=>{if(x.ck)return miss(x,v).length===1;const n=norm(v);return [...ACC(x)].some(a=>lev(a,n)<=2)};
 const LV={a:'Alleen',h:'Met hulp',n:'Nog niet'};
 let GR={},HI=[];try{GR=JSON.parse(localStorage.getItem(O.key+'-grid')||'{}');HI=JSON.parse(localStorage.getItem(O.key+'-hist')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem(O.key+'-grid',JSON.stringify(GR));localStorage.setItem(O.key+'-hist',JSON.stringify(HI))}catch(e){}};
@@ -1471,7 +1658,7 @@ function show(){
   P.innerHTML='<span class="cdo">'+lab(x)+'</span><p class="task">'+x.p+'</p>'+
     (x.au?'<div class="hear"><button class="say" data-a9="ls">'+ico+' Écouter</button>'+(mode==='train'?'<button class="say" data-a9="sl">'+ico+' Lentement</button>':'')+'</div>':'')+
     (x.ctx?'<div class="ctxnl">'+x.ctx.replace('___','<span class="gap">&nbsp;</span>')+'</div>':'')+
-    '<form class="tin" data-f9><input id="in'+N+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="nl" enterkeyhint="done" aria-label="Ta réponse"><button class="next">'+(mode==='eval'?'Valider':'Vérifier')+'</button></form><div class="fbq" hidden></div>';
+    '<form class="tin'+(x.ck?' wa':'')+'" data-f9>'+(x.ck?'<textarea rows="4"':'<input')+' id="in'+N+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="nl" enterkeyhint="done" aria-label="Ta réponse">'+(x.ck?'</textarea>':'')+'<button class="next">'+(mode==='eval'?'Valider':'Vérifier')+'</button></form><div class="fbq" hidden></div>';
   if(x.au)say(x.au);
   $('in'+N).focus({preventScroll:true});
 }
@@ -1483,10 +1670,10 @@ function check(){
   done=true;inp.disabled=true;inp.classList.add(good?'ok':'ko');P.querySelector('[data-f9] button').remove();
   if(good&&!missed.has(x.id))first++;
   if(!good){missed.add(x.id);deck.splice(Math.min(i+3,deck.length),0,x)}
-  const alt=x.a.length>1?x.a.filter(t=>norm(t)!==norm(v)):[];
+  const vis=x.n?x.a.slice(0,x.n):x.a,alt=vis.length>1?vis.filter(t=>norm(t)!==norm(v)):[];
   const fb=P.querySelector('.fbq');fb.hidden=false;
   fb.innerHTML='<p style="margin:0 0 6px"><b class="'+(good?'ok':'ko')+'">'+(good?'Juist !':(close(x,v)?'Presque…':'Fout.'))+'</b> '+
-    (good?(alt.length?'Autre réponse possible : '+alt.map(t=>'<b>'+t+'</b>').join(' · ')+'.':''):(close(x,v)?'Regarde bien l\'orthographe. ':'')+'Réponse attendue : <b>'+x.a[0]+'</b>'+(alt.length>1||(alt.length&&norm(alt[0])!==norm(x.a[0]))?' (aussi : '+x.a.slice(1).join(' · ')+')':'')+(/[.?!]$/.test(x.a[0])&&!alt.length?'':'.')+' Cette question reviendra plus loin.')+'</p>'+
+    (x.ck?(good?'Tous les éléments demandés sont là. Compare avec un modèle : ':'Il manque : <b>'+miss(x,v).join(', ')+'</b>. Un modèle : ')+'<b>'+x.a[0]+'</b>'+(good?'':' Cette question reviendra plus loin.'):good?(alt.length?'Autre réponse possible : '+alt.map(t=>'<b>'+t+'</b>').join(' · ')+'.':''):(close(x,v)?'Regarde bien l\'orthographe. ':'')+'Réponse attendue : <b>'+x.a[0]+'</b>'+(alt.length>1||(alt.length&&norm(alt[0])!==norm(x.a[0]))?' (aussi : '+vis.slice(1).join(' · ')+')':'')+(/[.?!]$/.test(x.a[0])&&!alt.length?'':'.')+' Cette question reviendra plus loin.')+'</p>'+
     (x.au?'<p class="small" style="margin:0 0 6px">Tu as entendu : « '+x.au+' »</p>':'')+
     '<div class="listen" style="justify-content:flex-start;margin-top:10px">'+(x.d!==O.spell?'<button class="say" data-a9="lsa">'+ico+' Écouter la réponse</button>':'')+'<button class="next" data-a9="nx">Suivant</button></div>';
   if(x.d!==O.spell)say(x.sy);
@@ -1506,7 +1693,7 @@ function result(){
   P.innerHTML='<div class="word">'+ok+' / '+n+'</div><p class="fr">'+(ok===n?'Sans faute. Goed gedaan !':'La grille « Dit kan ik ! » ci-dessous a été remplie avec ces résultats.')+'</p>'+
     '<table class="res"><tbody>'+Object.keys(per).map(d=>'<tr><td>'+(d<O.gram?d+' · '+CD[d-1][0]:'+ · grammaire')+'</td><td>'+per[d][0]+' / '+per[d][1]+'</td><td class="lv '+GR[d]+'">'+LV[GR[d]]+'</td></tr>').join('')+'</tbody></table>'+
     (bad.length?'<h3 style="margin:18px 0 0;font-size:17px">Tes erreurs</h3><div class="errs">'+bad.map(o=>'<div><span class="small">'+o.x.p+'</span><br>'+(o.x.au?'Tu as entendu : « '+o.x.au+' »<br>':'')+(o.x.ctx?o.x.ctx.replace(/<br>/g,' ')+'<br>':'')+
-      'Ta réponse : <s>'+o.v.replace(/</g,'&lt;')+'</s> · attendu : <b>'+o.x.a[0]+'</b> <button class="say" data-say="'+o.x.sy+'" aria-label="Écouter">'+ico+'</button></div>').join('')+'</div>':'')+
+      'Ta réponse : <s>'+o.v.replace(/</g,'&lt;')+'</s> · '+(o.x.ck?'il manque : '+miss(o.x,o.v).join(', ')+' · modèle':'attendu')+' : <b>'+o.x.a[0]+'</b> <button class="say" data-say="'+o.x.sy+'" aria-label="Écouter">'+ico+'</button></div>').join('')+'</div>':'')+
     '<div class="listen" style="margin-top:12px">'+(bad.length?'<button class="next" data-a9="rv">M\'entraîner sur mes erreurs</button>':'')+'<button data-a9="again">Refaire l\'évaluation</button></div>';
   P._bad=bad.map(o=>o.x);
 }
@@ -1884,6 +2071,143 @@ ditKan(11,{CD,gram:9,key:'nl-h2',DK:[
 [9,PL,'','het kind → de ___',['kinderen']],[9,PL,'','de zoon → de ___',['zonen','zoons']],[9,PL,'','de bus → de ___',['bussen']],[9,PL,'','de auto → de ___',["auto's"]],[9,PL,'','de week → de ___',['weken']]
 ]});
 }
+/* ================= H3 · Hoeveel kost het ? (L12, livre chapitre 3) ================= */
+{
+const hear=t=>'<div class="hear"><button class="say" data-say="'+t+'">'+ico+' Écouter</button><button class="say" data-sl="'+t+'">'+ico+' Lentement</button></div>';
+// Prix en centimes : lab = ce qu'on écrit, pw = ce qu'on dit.
+const lab=p=>'€ '+Math.floor(p/100)+','+String(p%100).padStart(2,'0');
+const nn=n=>n===1?'één':nw(n);
+const pw=p=>{const e=Math.floor(p/100),c=p%100;return (e?nn(e)+' euro':'')+(c?(e?' ':'')+nn(c)+(!e||c<10?' cent':''):'')};
+const dec=n=>n>20&&n%10?'<b>'+nw(n)+'</b> = '+(n%10)+' + '+(n-n%10)+' = '+n:'<b>'+nn(n)+'</b> = '+n;
+const expl=p=>{const e=Math.floor(p/100),c=p%100;return dec(e)+' euro'+(c?', puis '+dec(c)+' cent':'')+'.'};
+window.nlPrice={lab,pw};
+const items=[];
+
+/* --- Welke prijs hoor je ? (exercice 13) --- */
+[[3200,3300,2300,1300],[8700,7800,8600,7600],[1958,9085,1985,9058],[1260,1270,2060,2070],[716,760,616,660],[1550,5105,5150,5015]].forEach(r=>r.forEach(p=>
+  items.push({k:'hoor',c:1,top:'<p class="q" style="margin-top:18px">Welke prijs hoor je ?</p>'+hear(pw(p)),say:pw(p),a:[lab(p)],o:r.map(lab),fixed:1,f:'',ans:lab(p),rv:lab(p)+' ('+pw(p)+')',why:'Tu as entendu « '+pw(p)+' » : '+expl(p)})));
+
+/* --- Je schrijft … je zegt … (exercice 14) --- */
+[
+[20,'twintig cent',['twintig euro','twaalf cent','twee cent'],'Moins d\'un euro : on dit seulement les centimes, et là, cent est obligatoire.'],
+[50,'een halve euro',['een half euro','anderhalve euro','vijftien cent'],'0,50 = vijftig cent ou een halve euro. de euro est un mot en de : halve avec -e.'],
+[150,'anderhalve euro',['een halve euro','twee euro en half','één euro vijftien'],'anderhalf = 1,5. On dit aussi één euro vijftig.'],
+[500,'vijf euro',['vijf euro\'s','vijftig euro','vijftien euro'],'Après un nombre, euro reste au singulier.'],
+[225,'twee euro vijfentwintig',['twee euro tweeënvijftig','twee euro\'s vijfentwintig','vijfentwintig euro twee'],'euro prend la place de la virgule, sans s. 25 = vijf en twintig.'],
+[750,'zeven euro en half',['zeven en euro half','anderhalve zeven euro','zeventig euro en half'],',50 = en half (belge) ou vijftig.'],
+[4800,'achtenveertig euro',['vierentachtig euro','veertigacht euro','achtenveertig euro\'s'],'48 = acht en veertig : l\'unité d\'abord. Et euro sans s.'],
+[8995,'negenentachtig euro vijfennegentig',['achtennegentig euro vijfennegentig','negenentachtig euro negenenvijftig','tachtignegen euro vijfennegentig'],'Deux nombres à l\'envers : 89 = negen en tachtig, 95 = vijf en negentig.'],
+[10000,'honderd euro',['één honderd euro','honderd euro\'s','tien euro'],'100 = honderd, sans één devant, comme « cent » en français.'],
+[2030,'twintig euro dertig',['twintig euro dertien','twaalf euro dertig','twintig euro\'s dertig'],'30 = dertig, 13 = dertien.'],
+[350,'drie euro en half',['dertig euro en half','drie euro vijftien','drie half euro'],'On dit aussi drie euro vijftig.'],
+[8895,'achtentachtig euro vijfennegentig',['achtentachtig euro negenenvijftig','achttien euro vijfennegentig','achtentachtig euro\'s vijfennegentig'],'88 = acht en tachtig, 95 = vijf en negentig.'],
+[1635,'zestien euro vijfendertig',['zestig euro vijfendertig','zestien euro drieënvijftig','zestien euro vijfendertien'],'16 = zestien (-tien), 60 = zestig (-tig).'],
+[8600,'zesentachtig euro',['achtenzestig euro','zesentachtig euro\'s','zestien euro'],'86 = zes en tachtig. 68 serait achtenzestig.'],
+[1390,'dertien euro negentig',['dertig euro negentig','dertien euro negentien','drieëntien euro negentig'],'13 = dertien, 90 = negentig.'],
+[550,'vijf euro en half',['vijftig euro en half','vijf en half euro\'s','vijftien euro vijf'],'On dit aussi vijf euro vijftig.']
+].forEach(([p,a,d,w])=>items.push({k:'zeg',c:1,top:'<p class="q" style="margin:18px 0 10px">Je schrijft… Wat zeg je ?</p><div style="text-align:center"><span class="tagp">'+lab(p)+'</span></div>',a:[a],o:[a].concat(d),longOpts:1,say:a,ans:a,rv:lab(p)+' = '+a,f:'',why:w}));
+
+/* --- Les objets : [article, mot, pluriel ?, français, emoji, prix, note] (page Cursist A) --- */
+const OB=[
+['het','horloge',0,'la montre','⌚',3575],['de','bal',0,'le ballon','⚽',2630],['de','handtas',0,'le sac à main','👜',8760],['de','paraplu',0,'le parapluie','☂️',1699],
+['de','sokken',1,'les chaussettes','🧦',1150],['het','T-shirt',0,'le T-shirt','👕',2150],['de','vaas',0,'le vase','🏺',4045],['de','bloemen',1,'les fleurs','💐',2550],
+['de','plant',0,'la plante','🪴',1805],['de','schaar',0,'les ciseaux','✂️',580,'Pluriel en français, mais <b>singulier</b> en néerlandais : de schaar kost.'],['het','potlood',0,'le crayon','✏️',150],['de','rugzak',0,'le sac à dos','🎒',3380],
+['het','boek',0,'le livre','📖',2695],['de','doos pralines',0,'la boîte de pralines','🍫',2399,'C\'est la boîte qui coûte : de doos est singulier, même si pralines est au pluriel.'],['de','beker',0,'le gobelet, la tasse','☕',725],['de','markeerstift',0,'le surligneur','🖍️',275],
+['het','filmticket',0,'le ticket de cinéma','🎟️',1140],['de','ring',0,'la bague','💍',5150],['het','strijkijzer',0,'le fer à repasser','👔',6275],['de','fles parfum',0,'la bouteille de parfum','🧴',7549,'C\'est la bouteille qui coûte : de fles est singulier.']];
+const PL=[['de','balpennen',1,'les stylos','🖊️',350],['de','potloden',1,'les crayons','✏️',550]];
+const kw=o=>o[2]?'kosten':'kost';
+const ans=o=>cap(o[0])+' '+o[1]+' '+kw(o)+' '+pw(o[5])+'.',ask=o=>'Hoeveel '+kw(o)+' '+o[0]+' '+o[1]+'?';
+OB.concat(PL).forEach((o,j)=>{
+  const [art,w,pl,fr,,p,note]=o,why=note||(pl?'<b>'+art+' '+w+'</b> : pluriel, donc kosten.':'<b>'+art+' '+w+'</b> : un seul objet, donc kost.');
+  const base={k:'kost',c:1,a:[kw(o)],o:['kost','kosten'],fixed:1};
+  if(pl||note||j%2)items.push({...base,s:'Hoeveel ___ '+art+' '+w+'?',f:'Combien '+(/^les /.test(fr)?'coûtent ':'coûte ')+fr+' ?',why});
+  if(pl||note||!(j%2))items.push({...base,s:cap(art)+' '+w+' ___ '+pw(p)+'.',f:cap(fr)+' : '+lab(p),why});
+});
+
+/* --- Poser la question --- */
+OB.concat(PL).forEach(o=>{
+  const [art,w,pl,fr,e]=o,q=ask(o),k=kw(o),k2=pl?'kost':'kosten',a2=art==='de'?'het':'de';
+  items.push({k:'vraag',c:1,top:'<div class="emo" aria-hidden="true">'+e+'</div><p class="q">Demande le prix : '+fr+'</p>',a:[q.toLowerCase()],
+    o:[q,'Hoeveel '+k2+' '+art+' '+w+'?','Hoeveel '+k+' '+a2+' '+w+'?','Hoeveel '+art+' '+w+' '+k+'?'],longOpts:1,ans:q,say:q,rv:q,f:'',
+    why:(o[6]||(pl?'Pluriel : kosten.':'Singulier : kost.'))+' '+(pl?'Au pluriel, toujours de.':'On dit '+art+' '+w+'.')+' Et le verbe vient juste après hoeveel.'});
+});
+
+/* --- Au magasin : écouter la question et la réponse, noter le prix --- */
+const sw=n=>n>12&&n%10&&n%11?(n%10)*10+Math.floor(n/10):-1;
+OB.forEach(o=>{
+  const p=o[5],e=Math.floor(p/100),c=p%100,s=new Set([p]);
+  [sw(e)>0?sw(e)*100+c:0,sw(c)>0?e*100+sw(c):0,c%10===0&&c?e*100+c/10+10:0,e>12&&e<20?(e-10)*1000+c:0,(e+10)*100+c,e*100+(c+10)%100,(e+1)*100+c].forEach(x=>{if(x>0&&x<10000&&s.size<4)s.add(x)});
+  const t=ask(o)+' – '+ans(o),op=[...s].map(lab);
+  items.push({k:'winkel',c:1,top:'<p class="q" style="margin-top:18px">Écoute. Quel est le prix ?</p>'+hear(t),say:t,quiet:1,a:[op[0]],o:op,f:'',ans:op[0],rv:o[1]+' '+op[0],
+    why:'Tu as entendu : « <b>'+t+'</b> » ('+o[3]+')<br>'+expl(p)});
+});
+
+/* --- De of het ? --- */
+OB.forEach(([art,w,pl,fr])=>items.push({k:'lw',c:1,s:'___ '+w,a:[art],o:['de','het'],fixed:1,f:fr,
+  why:pl?'Pluriel : toujours de.':art==='het'?'<b>'+w+'</b> est un mot en het, à apprendre par cœur. Les autres mots en het de la page : '+OB.filter(o=>o[0]==='het'&&o[1]!==w).map(o=>o[1]).join(', ')+'.':/ /.test(w)?'C\'est le premier nom qui donne l\'article : de '+w.split(' ')[0]+'.':'<b>'+w+'</b> est un mot en de.'}));
+
+quiz('L12',items,{hoor:x=>x.k==='hoor'&&Math.random()<.5,zeg:x=>x.k==='zeg',kost:x=>x.k==='kost',vraag:x=>x.k==='vraag'&&Math.random()<.5,winkel:x=>x.k==='winkel'&&Math.random()<.6,lw:x=>x.k==='lw'});
+OB.concat(PL).forEach(o=>NLT.add(ans(o)));
+
+$('pr12').innerHTML=[[20,'twintig cent',''],[50,'vijftig cent','een halve euro'],[100,'één euro',''],[150,'één euro vijftig','anderhalve euro'],[500,'vijf euro',''],[225,'twee euro vijfentwintig',''],[750,'zeven euro vijftig','zeven euro en half'],[4800,'achtenveertig euro',''],[8995,'negenentachtig euro vijfennegentig',''],[10000,'honderd euro','']].map(([p,a,b])=>
+  '<tr><td><button class="say" data-say="'+a+'" aria-label="Écouter">'+ico+'</button></td><td><b>'+(p%100?lab(p):'€ '+p/100)+'</b></td><td>'+a+(p%100&&p>100?' <span class="small">(cent)</span>':'')+'</td><td>'+(b?'<button class="say" data-say="'+b+'">'+b+'</button>':'')+'</td></tr>').join('');
+$('shop12').innerHTML=OB.map(o=>'<button data-say="'+ans(o)+'"><span class="e" aria-hidden="true">'+o[4]+'</span><b>'+o[0]+' '+o[1]+'</b><span>'+o[3]+'</span><span>'+lab(o[5])+'</span></button>').join('');
+window.nlOB={OB,PL,ask,ans};
+}
+/* ================= H3 · Dit kan ik ! (L13) ================= */
+{
+const {lab,pw}=window.nlPrice,{OB,PL,ask,ans}=window.nlOB;
+const CD=[
+['Ik kan tot 100 tellen.','compter jusqu\'à 100','nul, een, twee… negenennegentig, honderd'],
+['Ik kan getallen noteren.','noter les nombres que j\'entends','zevenenveertig → 47'],
+['Ik kan informeren naar de prijs.','demander le prix','Hoeveel kost de/het/een …? Hoeveel kosten de …?'],
+['Ik kan zeggen hoeveel iets kost.','dire combien coûte quelque chose','Een/de/het … kost … De … kosten …'],
+['Ik kan vragen wat voor weer het is.','demander quel temps il fait','Wat voor weer is het?'],
+['Ik kan zeggen wat voor weer het is.','dire quel temps il fait','Het is mooi weer. Het is slecht weer. Het is (heel) warm. Het is (heel) koud. De zon schijnt. / Het is zonnig. / Het is bewolkt. Het regent. / Het vriest.'],
+['Ik kan informeren naar temperatuur.','demander la température','Wat is de temperatuur? Hoeveel graden is het?'],
+['Ik kan zeggen hoeveel graden het is.','dire combien de degrés il fait','Het is 20 graden. Het is -2 graden.'],
+['Ik kan een whatsappbericht schrijven over het weer.','écrire un message WhatsApp sur le temps','Saluer, dire le temps, dire les degrés, poser une question'],
+['Ik ken de grammatica van het hoofdstuk.','en plus : la grammaire du chapitre','het is / het + verbe, kost / kosten, 3 euro (sans s)']];
+const G='Écris le mot qui manque.',NW=n=>nw(n);
+// Toutes les façons correctes de dire un prix, la forme type d'abord.
+const says=p=>{const e=Math.floor(p/100),c=p%100,E=NW(e),C=NW(c),r=[pw(p)];
+  if(c===50)r.push(e===1?'anderhalve euro':E+' euro en half');
+  if(c)r.push(E+' euro '+C,E+' euro '+C+' cent',E+' euro en '+C+' cent');
+  if(c===50&&e>1)r.push(E+(e%10===2||e%10===3?'ën':'en')+'halve euro');
+  return [...new Set(r)]};
+const DK=[];
+[[28,29],[19,20],[59,60],[41,42],[98,99],[72,73]].forEach(([a,b])=>DK.push([1,'Continue à compter : écris le nombre suivant, en lettres.','',NW(a-1)+', '+NW(a)+', …',[NW(b)],1]));
+[[10,40],[30,60]].forEach(([a,b])=>DK.push([1,'Compte de dix en dix : écris le nombre suivant, en lettres.','',[a,a+10,a+20].map(NW).join(', ')+', …',[NW(b)],1]));
+[47,74,13,30,86,92,58,16].forEach(n=>DK.push([2,'Note le nombre que tu entends, en chiffres.',NW(n),'',[String(n)],0,{sy:NW(n)}]));
+[2030,8995,1635,3575].forEach(p=>DK.push([2,'Note le prix que tu entends, en chiffres.',pw(p),'',[lab(p).slice(2),lab(p),lab(p).slice(2)+' euro','€'+lab(p).slice(2)],0,{sy:pw(p),n:1}]));
+const byw=w=>OB.concat(PL).find(o=>o[1]===w);
+['boek','rugzak','bal','bloemen','potloden','schaar','sokken','horloge'].forEach(w=>{const o=byw(w),q=ask(o);
+  DK.push([3,'Demande le prix de cet objet avec hoeveel.','',o[4]+' '+o[0]+' '+o[1],[q,q.replace('Hoeveel','Wat')]])});
+[['boek',2030],['balpennen',350],['potlood',150],['bal',1390],['potloden',550],['rugzak',8600],['beker',725],['sokken',1150]].forEach(([w,p])=>{const o=byw(w),s=cap(o[0])+' '+w+' '+(o[2]?'kosten':'kost')+' ';
+  DK.push([4,'Dis le prix avec une phrase complète, tout en lettres.','',o[4]+' '+o[0]+' '+w+'<br>'+lab(p),says(p).map(x=>s+x+'.'),1,{n:p%100===50?2:1}])});
+DK.push([5,'Demande quel temps il fait, avec wat voor.','','',['Wat voor weer is het?']],[5,'Écris la question.','','– … ?<br>– Het is slecht weer. Het regent.',['Wat voor weer is het?','Hoe is het weer?']],
+ [5,'Écoute la réponse, puis écris la question.','Het is mooi weer.','',['Wat voor weer is het?','Hoe is het weer?']],
+[6,'☀️ Dis quel temps il fait.','','',['De zon schijnt.','Het is zonnig.','Het is mooi weer.']],[6,'🌧️ Dis quel temps il fait, avec un verbe.','','',['Het regent.']],[6,'❄️ Il gèle. Dis-le avec un verbe.','','',['Het vriest.']],
+[6,'☁️ Dis quel temps il fait.','','',['Het is bewolkt.']],[6,'👍 Il fait beau. Utilise le mot weer.','','',['Het is mooi weer.']],[6,'👎 Il fait mauvais. Utilise le mot weer.','','',['Het is slecht weer.']],
+[6,'🥵 Il fait très chaud.','','',['Het is heel warm.','Het is erg warm.','Het is zeer warm.']],[6,'🥶 Il fait très froid.','','',['Het is heel koud.','Het is erg koud.','Het is zeer koud.']],
+[7,'Demande la température, avec hoeveel.','','',['Hoeveel graden is het?']],[7,'Demande la température, avec le mot temperatuur.','','',['Wat is de temperatuur?']],
+[7,'Écoute la réponse, puis écris la question.','Het is twintig graden.','',['Hoeveel graden is het?','Wat is de temperatuur?']]);
+[20,-2,-5,8,22,38].forEach(n=>{const w=(n<0?'min ':'')+NW(Math.abs(n));DK.push([8,'Dis la température avec une phrase complète, en lettres.','','🌡️ '+String(n).replace('-','−')+'°',['Het is '+w+' graden.'],1])});
+// Messages libres : ck = éléments à trouver dans le texte (sur le texte en minuscules), a[0] = modèle.
+const HI=['une salutation',/(^|[^a-z])(hoi|hallo|dag|hey|hé|goeie|goede)/],ASK=['une question sur le temps chez l\'autre',/wat voor weer|hoe is (het|'t) weer|en bij jou|en bij jullie|en daar|hoeveel graden is het (bij|daar|in)/];
+const deg=(n,w)=>[(n<0?'moins ':'')+Math.abs(n)+' degrés',new RegExp('(^|[^0-9a-zë-])'+(n<0?'(-|−|min )':'')+'('+Math.abs(n)+'|'+w+') ?(graden|°)')];
+const WAB=[
+['Écris un message WhatsApp à Mia : salue-la, dis qu\'il pleut et qu\'il fait 8 degrés, puis demande quel temps il fait chez elle.',[HI,['« il pleut »',/het regent|regent het/],deg(8,'acht'),ASK],'Hoi Mia! Het regent en het is 8 graden. Wat voor weer is het bij jou?'],
+['Écris un message WhatsApp à Karim : salue-le, dis que le soleil brille et qu\'il fait 22 degrés, puis demande quel temps il fait chez lui.',[HI,['« le soleil brille »',/de zon schijnt|schijnt de zon|(het is|is het) zonnig/],deg(22,'tweeëntwintig'),ASK],'Dag Karim! De zon schijnt en het is 22 graden. Wat voor weer is het bij jou?'],
+['Écris un message WhatsApp à Anna : salue-la, dis qu\'il gèle et qu\'il fait moins 5, puis demande quel temps il fait chez elle.',[HI,['« il gèle »',/het vriest|vriest het/],deg(-5,'vijf'),ASK],'Hallo Anna! Het vriest. Het is -5 graden. Wat voor weer is het bij jou?'],
+['Écris un message WhatsApp à Pavel : salue-le, dis qu\'il fait beau et très chaud, 38 degrés, puis demande quel temps il fait chez lui.',[HI,['« il fait beau »',/(het is|is het) mooi weer/],['« très chaud »',/(heel|erg|zeer) warm/],deg(38,'achtendertig'),ASK],'Hoi Pavel! Het is mooi weer. Het is heel warm: het is 38 graden. Wat voor weer is het bij jou?']];
+WAB.forEach(([p,ck,m])=>DK.push([9,p,'','',[m],0,{ck,sy:m.replace('-5','min vijf')}]));
+[['Hoeveel ___ de balpennen? (kosten)','kosten'],['Hoeveel ___ de schaar? (kosten)','kost'],['De doos pralines ___ tien euro. (kosten)','kost'],['De bloemen ___ vijftien euro. (kosten)','kosten'],
+['Het boek kost 3 ___. (€)','euro'],['Het is 22 ___. (°)','graden'],['___ regent.','het'],['Het ___ mooi weer.','is'],['Het ___. (regenen)','regent'],['De zon ___. (schijnen)','schijnt']].forEach(([s,a])=>DK.push([10,G,'',s,[a]]));
+DK.push([10,'€ 1,50 en un mot + euro. Écris le mot qui manque.','','___ euro',['anderhalve']],[10,'€ 0,50 : écris le mot qui manque.','','een ___ euro',['halve']]);
+[['horloge','het'],['handtas','de'],['strijkijzer','het'],['paraplu','de']].forEach(([w,a])=>DK.push([10,'de ou het ?','','___ '+w,[a]]));
+ditKan(13,{CD,DK,gram:10,key:'nl-h3'});
+}
 }
 </script>
 
@@ -2059,6 +2383,8 @@ L8:['Wie ben jij ?','Chapitre 1 du livre : se saluer, se présenter, demander co
 L9:['Dit kan ik !','Fin du chapitre 1 : t\'entraîner et t\'évaluer sans aide, en écrivant les réponses.'],
 L10:['Wie is dat ?','Chapitre 2 du livre : où tu habites, depuis quand, comment tu te déplaces, ta famille, et présenter quelqu\'un. Explications en français.'],
 L11:['Dit kan ik !','Fin du chapitre 2 : t\'entraîner et t\'évaluer sans aide, en écrivant les réponses.'],
+L12:['Hoeveel kost het ?','Chapitre 3 du livre : demander et dire un prix. kost ou kosten, 3 euro sans s, een halve, anderhalve, en half.'],
+L13:['Dit kan ik !','Fin du chapitre 3 : t\'entraîner et t\'évaluer sans aide sur les nombres, les prix et le temps qu\'il fait.'],
 L7:['Het presens','La forme ik : infinitif moins -en, puis on ajuste l\'orthographe selon ce qu\'on entend : fiets, was, kook.']};
 function go(l){
   if(!T[l])l='L8';
