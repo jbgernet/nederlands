@@ -1932,7 +1932,7 @@ XP.forEach((p,j)=>{
 });
 
 /* --- Épeler --- */
-[['Elena',['Alena','Elina','Ilena'],'e se dit « é », i se dit « i », a se dit « aa ».'],['Diego',['Tiego','Diejo','Diago'],'g se dit « khé », j se dit « yé ».'],['Aylin',['Ailin','Eylin','Aylen'],'y se dit Griekse ij, ou i-grec.'],['Kwame',['Kvame','Quame','Kwama'],'w se dit « wé », v se dit « vé ».'],['Olga',['Olha','Olja','Ulga'],'g « khé », h « haa », j « yé ».'],
+[['Elena',['Alena','Elina','Ilena'],'e se dit « é », i se dit « i », a se dit « aa ».'],['Diego',['Tiego','Diejo','Diago'],'g se dit « khé », j se dit « yé ».'],['Noor',['Nour','Nor','Moor'],'Deux fois « ô » au milieu : oo.'],['Kwame',['Kvame','Quame','Kwama'],'w se dit « wé », v se dit « vé ».'],['Olga',['Olha','Olja','Ulga'],'g « khé », h « haa », j « yé ».'],
  ['Luca',['Luka','Loca','Lucas'],'c se dit « sé », k se dit « kaa ».'],['Linh',['Lihn','Lin','Linn'],'h se dit « haa », il est à la fin.'],['Youssef',['Yousef','Joussef','Youssev'],'Deux fois « ès », puis « é » et « èf ».'],['Demir',['Damir','Demer','Timir'],'e = « é », i = « i ».'],['Haddad',['Hadad','Addad','Haddat'],'Deux d au milieu : « dé, dé ».'],
  ['Rossi',['Rosi','Rosse','Russi'],'o = « ô », deux fois « ès », i = « i ».'],['Meyer',['Meier','Mayer','Mejer'],'Griekse ij = y.'],['Tran',['Dran','Tram','Tren'],'n = « èn », m = « èm ».'],['Mensah',['Mensa','Mansah','Minsah'],'Le h final se dit « haa ».']
 ].forEach(([w,d,n])=>{const t=window.nlSpell(w);items.push({k:'spel',c:1,top:xs.ask('Hoe spel je dat ? Quel nom entends-tu ?')+xs.hear(t),say:t,a:[w.toLowerCase()],o:[w].concat(d),f:'',ans:w,rv:w,why:w+' = '+t+'. '+n})});
