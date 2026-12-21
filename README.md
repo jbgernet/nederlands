@@ -1,6 +1,6 @@
 # Nederlands · révision
 
-Module de révision de néerlandais (cours à Bruxelles), rangé par chapitre du livre : H1 Wie ben jij ? (se présenter, alphabet, ik / jij, de / het, sons du livre, « Dit kan ik ! » avec évaluation sans aide), H2 Wie is dat ? (où on habite, depuis quand, transports, famille, présenter quelqu'un, avec explications en français et « Dit kan ik ! », pronoms et verbes, possessifs, présent, ordre des mots), H3 Hoeveel ? (nombres, météo, degrés, prix, message WhatsApp, avec explications en français et « Dit kan ik ! »). La prononciation utilise la voix néerlandaise (nl-NL) de l'appareil.
+Module de révision de néerlandais (cours à Bruxelles), rangé par chapitre du livre : H1 Wie ben jij ? (se présenter, alphabet, ik / jij, de / het, sons du livre, « Dit kan ik ! » avec évaluation sans aide), H2 Wie is dat ? (où on habite, depuis quand, transports, famille, présenter quelqu'un, avec explications en français et « Dit kan ik ! », pronoms et verbes, possessifs, présent, ordre des mots), H3 Hoeveel ? (nombres, météo, degrés, prix, message WhatsApp, avec explications en français et « Dit kan ik ! »). Chaque chapitre a aussi un onglet « Extra oefeningen » : exercices inventés sur le modèle du livre, en séries de 12 questions tirées au hasard. La prononciation utilise la voix néerlandaise (nl-NL) de l'appareil.
 
 ## Utiliser
 
